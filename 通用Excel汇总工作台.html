@@ -1,0 +1,863 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>通用 Excel 汇总工作台</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#162f3c;font:14px/1.6 "Microsoft YaHei","PingFang SC",Arial,sans-serif;--g:#0c6956;--line:#d7e3e6;--grey:#55707c;--mint:#e1f4ec}
+[hidden]{display:none!important}button,input,select{font:inherit;border:1px solid #ccdce0;background:white;color:inherit;padding:8px 13px;border-radius:8px;min-width:0;max-width:100%}input:not([type=checkbox]),select{width:100%}button,select,input[type=checkbox],summary{cursor:pointer}input[type=checkbox]{accent-color:var(--g);width:16px;height:16px;margin:0;flex:none}button{line-height:1.55;font-weight:550;white-space:nowrap}button:hover{background:#edf8f4;border-color:#6ba999}button:disabled{opacity:.45;cursor:default}.primary{background:var(--g);color:white;border-color:var(--g)}.primary:hover{background:#125144}.soft,.picked{background:var(--mint);color:var(--g);border-color:transparent}.link{border-color:transparent;background:transparent;color:var(--g)}.mini{font-size:13px;padding:5px 9px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.35;letter-spacing:-.6px}h2{font-size:19px}h3{font-size:16px}p,.small,small{color:var(--grey)}p{margin:6px 0;line-height:1.75}small,.small{font-size:13px}.flex,.row,.check,.brand,.bar,nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.row,.bar{justify-content:space-between}.check{gap:7px;cursor:pointer}.wrap{max-width:1450px;width:94%;margin:auto}.start{max-width:1170px;margin:30px auto}.brand{font-size:20px;font-weight:700}.brand svg{background:var(--g);color:#fff;padding:7px;width:36px;height:36px;border-radius:10px}header{background:white;border-bottom:1px solid var(--line)}header .wrap{min-height:65px}.bar{margin:22px 0 16px}.secure{color:var(--g);font-size:13px;margin-right:10px}.intro h1{font-size:clamp(26px,2.5vw,37px);margin:6px 0}.eyebrow{color:var(--g);font-weight:700;letter-spacing:2px;font-size:13px}.steps{display:flex;align-items:center;color:var(--grey);font-size:13px;gap:9px}.steps b{color:var(--g)}.steps i{width:18px;border-top:1px solid #adc3c9}.steps em{display:inline-block;font:13px/23px Arial;text-align:center;border-radius:50%;width:23px;background:#e3ebed;margin-right:5px}.steps b em{background:var(--g);color:white}
+.panel,.preset{background:white;border:1px solid var(--line);border-radius:14px;min-width:0;overflow:hidden}.pad{padding:19px 22px}.choices,.grid,.split,.maps,.stats,.settings{display:grid;gap:15px}.grid{grid-template-columns:1fr 1fr}.choices{grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0;gap:10px}.choices .preset{padding:14px 11px;gap:8px}.preset{padding:16px;text-align:left;display:flex;align-items:center;gap:11px;white-space:normal;position:relative}.preset b{display:block;font-size:17px}.preset small{font-weight:400}.preset.picked{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset;background:#eff9f4}.preset.picked:after{content:"✓";position:absolute;right:9px;top:8px;background:var(--g);color:white;border-radius:50%;font:13px/18px Arial;width:18px;text-align:center}.symbol{width:38px;height:38px;display:grid;place-items:center;color:var(--g);border-radius:10px;background:#e6f2ef;flex:none}.symbol svg,.folder{width:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.folder{color:var(--g);width:40px}
+.pill{display:inline-block;padding:3px 9px;background:var(--mint);color:#0c6753;border-radius:6px;font-size:13px;overflow-wrap:anywhere}.grey{background:#eef3f5;color:#456070}.blue{background:#edf3ff;color:#35567f}.warn{background:#fff3dc;color:#945215}.hint{background:#e1f3ed;color:#175e50;border-radius:10px;padding:11px 15px;margin:13px 0;overflow-wrap:anywhere}.chips{margin:10px 0}.chips .flex{margin-top:5px;gap:6px}.drop{background:#f6fbf9;border:1.5px dashed #a4c6bf;border-radius:11px;min-height:212px;margin:15px 0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:14px;gap:9px}.demo{background:#153e43;color:white;display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:14px;margin-top:17px;flex-wrap:wrap}.demo p{color:#d2e7e4;margin:0}.demo button{margin-left:auto;background:#bdf4d8;color:#104536}.demo .play{font-size:23px;color:#baf3d8}.footer{margin:15px 0 26px}.split{grid-template-columns:minmax(245px,23%) 1fr;align-items:start}.side{padding:13px}.list{max-height:52vh;overflow:auto;margin:10px -13px}.item{display:flex;align-items:center;gap:9px;padding:12px;border-top:1px solid var(--line);cursor:pointer}.item.on{background:#edf8f3;box-shadow:inset 3px 0 var(--g)}.item .pill{font-size:12px;padding:2px 5px}.grow{flex:1;min-width:0}.ell{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.sep{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}.path{overflow-wrap:anywhere}.params{display:flex;flex-wrap:wrap;gap:9px;align-items:end;margin:10px 0}.params label{font-size:13px;color:var(--grey);max-width:165px}.params input,.params select,.maps select{display:block;padding:6px 8px;color:#173a43;font-size:13px}.params input[type=number]{max-width:84px}.scroll{overflow:auto;max-height:52vh}.preview{max-height:230px;border:1px solid var(--line);border-radius:9px;margin:9px 0}.maps{grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:10px;margin:11px 0}.maps .pill{font-size:11px;margin-left:5px;padding:1px 6px}.maps .miss{border-color:#dda55d;background:#fffaef}summary{color:var(--g);margin:10px 0}.maps select{margin-top:4px}.maps label{min-width:0}table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 15px;text-align:left;border-bottom:1px solid #e0eaed;max-width:360px;overflow-wrap:anywhere}th{position:sticky;top:0;background:#e7eff1;z-index:2;white-space:nowrap}td:first-child,th:first-child{position:sticky;left:0;background:#f1f7f7;z-index:1}th:first-child{z-index:3;background:#dfeded}tbody tr:hover td{background:#f4fbf7}.preview :is(th,td){text-align:center;font-size:13px;border-right:1px solid #e0eaed;padding:5px 11px;max-width:230px}.preview td:first-child{padding:0}.preview .hd td{background:#dff4e8;color:#0c664e;font-weight:bold}.num{text-align:right}.stats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stats strong{font-size:22px;display:block;color:var(--g);overflow-wrap:anywhere}.stats .pad{padding:13px 17px}.filterGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}.values{max-height:235px;overflow:auto;margin:9px 0}.values label{padding:8px;border-bottom:1px solid #edf2f1;overflow-wrap:anywhere}.values label:has(:checked){background:#edf9f2}.values .check{flex-wrap:nowrap}.values small{margin-left:auto;white-space:nowrap}.tabs{gap:4px}.tabs button{border:0;padding:7px 11px}.tabs button:not(.picked){background:transparent}.tabs button:hover{background:#e5eeee}
+dialog{width:min(950px,95vw);max-height:92vh;overflow:auto;border:0;border-radius:16px;background:white;color:inherit;padding:22px}dialog::backdrop{background:#122e3e66;backdrop-filter:blur(2px)}dialog h3{margin-top:16px}.settings{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:12px 0;gap:10px}.settings label{font-size:13px}.field{display:grid;grid-template-columns:1.3fr 138px 2.4fr 36px;gap:8px;margin:7px 0;align-items:center}.field input,.field select,.settings input,.settings select{padding:7px 9px}.end{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:9px;position:sticky;bottom:-22px;background:white;padding:12px 0;border-top:1px solid var(--line);margin-top:16px}.error{color:#a04712;margin-right:auto;max-width:60%}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#183e42;color:white;border-radius:10px;padding:11px 20px;max-width:94%;pointer-events:none;z-index:50}#toast:empty{display:none}progress{accent-color:var(--g);width:100%}.empty{padding:24px;text-align:center;color:var(--grey)}
+@media(max-width:1150px){.steps,.symbol{display:none}.preset{padding:12px}.brand{font-size:17px}.pad{padding:14px}}
+@media(max-width:850px){.grid,.split{grid-template-columns:1fr}.choices{grid-template-columns:1fr 1fr;gap:8px}.list{max-height:185px}.start{margin-top:16px}.secure,.play{display:none}.field{grid-template-columns:minmax(0,1fr) 120px 32px}.field .alias{grid-row:2;grid-column:1/-1}.field{border-bottom:1px solid var(--line);padding-bottom:7px}.field.small{display:none}dialog{padding:14px}.end{bottom:-14px}.preset b{font-size:15px}.preset small{font-size:12px}.preset.picked:after{right:5px;top:5px}.stats{grid-template-columns:1fr 1fr}.stats strong{font-size:17px}.brand svg{width:28px;height:28px;padding:5px}button{padding:7px 9px;font-size:13px}.demo button{margin:0}.maps{grid-template-columns:1fr 1fr}.bar{margin:14px 0}.wrap{width:94%}.choices{margin:13px 0}td:first-child{max-width:140px}.tabs button{padding:5px 7px}.title{font-size:21px}.demo{padding:14px}.filterGrid{grid-template-columns:1fr}}
+@media(min-width:851px) and (max-width:1200px){.choices .symbol{display:none}.choices .preset{padding:12px 9px}.preset small{font-size:12px}.preset b{font-size:15px}}@media(max-width:850px){.choices .preset:last-child{grid-column:span 2}}
+</style></head><body>
+<header><div class="wrap row"><div class="brand"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 4h18v4H3zM3 12h7v9H3zM14 12h7m-7 4h7m-7 5h5"/></svg>Excel 汇总工作台</div><nav><span class="secure">✓　仅在本机处理</span><button class="link mini" data-act="plans">我的方案</button><button class="link mini" data-act="help">说明</button></nav></div></header>
+<main class="wrap" id="app"></main><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<input hidden id="ff" type="file" multiple accept=".xlsx,.xlsm,.xls,.et"><input hidden type="file" id="fd" webkitdirectory multiple><input hidden type="file" id="fi" accept=".json">
+<script>(function(){
+'use strict';
+const dec=new TextDecoder(),enc=new TextEncoder();
+function check(test,msg){if(!test)throw Error(msg)}
+const lim=62*1024*1024;
+async function unzip(file){
+ const bytes=async(p,n)=>new Uint8Array(await file.slice(p,p+n).arrayBuffer());
+ let tail=await bytes(Math.max(0,file.size-65565),65565),v=new DataView(tail.buffer),p=tail.length-22;
+ let d=i=>v.getUint32(i,true),s=i=>v.getUint16(i,true);
+ while(p>=0&&d(p)!==0x06054b50)p--;
+ check(p>=0,'工作簿目录缺失或已加密');let k=0,count=s(p+10),n=d(p+12);check(n<25000000,'文件目录过大');
+ let u=await bytes(d(p+16),n);v=new DataView(u.buffer);const files=new Map();
+ for(let i=0;i<count;i++){
+  check(d(k)===0x02014b50,'文件目录有误');let name=dec.decode(u.subarray(k+46,k+46+s(k+28)));
+  files.set(name,{method:s(k+10),size:d(k+24),z:d(k+20),offset:d(k+42),crc:d(k+16)});k+=46+s(k+28)+s(k+30)+s(k+32)
+ }
+ async function get(name){
+  const e=files.get(name);check(e,'缺少工作表');check(e.size<lim&&e.z<lim,'单张表内容超过 62 MB');
+  let head=new DataView((await bytes(e.offset,30)).buffer),start=e.offset+30+head.getUint16(26,true)+head.getUint16(28,true);
+  let data=await bytes(start,e.z);
+  if(e.method===8){
+   const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();data=new Uint8Array(e.size);let pos=0;
+   while(true){let {done,value}=await reader.read();if(done)break;data.set(value,pos);pos+=value.length}check(pos===e.size,'数据长度异常')
+  }else check(e.method===0,'工作表压缩方式不支持');
+  check(crc32(data)===e.crc,'工作表校验失败');let t=dec.decode(data);
+  check(!/<!DOCTYPE/i.test(t),'工作表格式异常');
+  if(t.length>4000000&&name.includes('worksheets/'))t=t.replace(/<c\b[^<>]*?\/>/g,'').replace(/<row\b[^<>]*?(?:\/>|>\s*<\/row>)/g,'');
+  const xml=new DOMParser().parseFromString(t,'application/xml');check(!xml.querySelector('parsererror'),'XML 解析失败');return xml
+ }
+ return {get,has:n=>files.has(n)}
+}
+function col(i){let o='';for(i++;i>0;i=Math.floor((i-1)/26))o=String.fromCharCode(65+(i-1)%26)+o;return o}
+function nth(x){let n=0;for(const c of x.replace(/\d/g,'').toUpperCase())n=n*26+c.charCodeAt(0)-64;return n-1}
+const els=(el,n)=>el.getElementsByTagNameNS('*',n);
+const rich=el=>Array.from(els(el,'t')).filter(t=>t.parentElement.localName!=='rPh').map(t=>t.textContent).join('').trim();
+async function openBook(f){
+ const zip=await unzip(f),wb=await zip.get('xl/workbook.xml'),links=await zip.get('xl/_rels/workbook.xml.rels');
+ const paths=new Map();for(let link of els(links,'Relationship')){
+  let t=link.getAttribute('Target')||'';if(!link.getAttribute('Type')?.endsWith('/worksheet'))continue;
+  const p=t.startsWith('/')?t.slice(1):'xl/'+t.replace(/^\.\//,'');paths.set(link.getAttribute('Id'),p)
+ }
+ let sheets=[];for(let s of els(wb,'sheet')){
+  let key=Array.from(s.attributes).find(a=>a.localName==='id')?.value;
+  if(paths.has(key))sheets.push({name:s.getAttribute('name'),path:paths.get(key),hidden:(s.getAttribute('state')||'visible')!=='visible'})
+ }
+ check(sheets.length,'没有找到工作表。');let strings=[],formats=new Map(),stylePads=[];
+ if(zip.has('xl/sharedStrings.xml')){const shared=await zip.get('xl/sharedStrings.xml');strings=Array.from(els(shared,'si'),rich)}
+ if(zip.has('xl/styles.xml')){
+  const styles=await zip.get('xl/styles.xml');for(let f of els(styles,'numFmt')){
+   let mask=f.getAttribute('formatCode')||'';if(/^0{2,40}$/.test(mask))formats.set(f.getAttribute('numFmtId'),mask.length)
+  }
+  const xfs=els(styles,'cellXfs')[0];if(xfs)stylePads=Array.from(els(xfs,'xf'),x=>formats.get(x.getAttribute('numFmtId'))||0)
+ }
+ async function load(i){
+  const xml=await zip.get(sheets[i].path),rows=[];let last=0,cells=0,formulas=0;
+  const sheetData=els(xml,'sheetData')[0];check(sheetData,'没有找到表格数据。');
+  for(const row of els(sheetData,'row')){
+   const n=+row.getAttribute('r')||last+1;last=n;
+   let a=[],sums=[],index=-1;
+   for(const c of row.children){
+    if(c.localName!=='c')continue;
+    index=c.hasAttribute('r')?nth(c.getAttribute('r')):index+1;
+    let type=c.getAttribute('t'),value=els(c,'v')[0]?.textContent??'',hasF=!!els(c,'f')[0];
+    if(hasF){let expr=els(c,'f')[0]?.textContent||'';let m=expr.replaceAll(String.fromCharCode(36),'').match(/^\s*(?:SUM\(|SUBTOTAL\(\d+,)\s*([A-Z]+)(\d+):([A-Z]+)(\d+)\s*\)$/i);if(m&&m[1]===m[3]&&m[1]===col(index)&&+m[4]<n)sums.push(index);formulas++;if(!value){value='#未计算公式';type='str'}}
+    if(type==='s')value=strings[+value]??'';else if(type==='inlineStr')value=rich(c);
+    else if(type==='e')value='#单元格错误';else if((!type||type==='n')&&/^\d+$/.test(value)){const pad=stylePads[+c.getAttribute('s')];if(pad)value=value.padStart(pad,'0')}
+    if(value==='')continue;check(index>=0&&index<1024&&++cells<600000,'工作表过大，请复制需要核对的两列。');
+    a[index]=value.trim()
+   }
+   if(a.some(Boolean))rows.push(sums.length?{n,a,sums}:{n,a});check(rows.length<=50010,'记录超过 5 万行，请拆开核对。')
+  }
+  const merges=[];for(let m of els(xml,'mergeCell')){let ref=(m.getAttribute('ref')||'').split(':');if(ref.length===2){let [a,b]=ref.map(t=>t.replaceAll(String.fromCharCode(36),''));merges.push([+a.replace(/[A-Z]/gi,''),+b.replace(/[A-Z]/gi,''),nth(a),nth(b)])}}return {rows,formulas,merges}
+ }
+ return {sheets,load,alt:['true','1'].includes(els(wb,'workbookPr')[0]?.getAttribute('date1904'))}
+}
+async function oldBook(file){
+ check(file.size<95*1024*1024,'旧表过大，请先另存为 .xlsx');
+ const u=new Uint8Array(await file.arrayBuffer()),v=new DataView(u.buffer);
+ const U=(p)=>v.getUint32(p,true),W=(p)=>v.getUint16(p,true);
+ check(U(0)===0xe011cfd0,'格式不支持，请另存为 .xlsx');
+ const sec=2**W(30),small=2**W(32),fat=[],ids=[],mini=[],wide=new TextDecoder('utf-16le');
+ check([512,4096].includes(sec)&&small===64,'文件格式异常');
+ const block=n=>{check(n>=0&&(n+2)*sec<=u.length,'工作簿扇区不完整');return (n+1)*sec};
+ for(let j=76;j<512;j+=4)if(U(j)<0xfffffffa)ids.push(U(j));
+ for(let i=0,id=U(68);i<Math.min(1000,U(72))&&id<0xfffffffa;i++){
+  let start=block(id);for(let k=start;k<start+sec-4;k+=4)if(U(k)<0xfffffffa)ids.push(U(k));id=U(start+sec-4)
+ }
+ check(ids.length<=Math.ceil(u.length/sec),'分配表异常');
+ for(let id of ids){let off=block(id);for(let j=off;j<off+sec;j+=4)fat.push(U(j))}
+ function chain(first,n,buf=u,size=sec,tab=fat){
+  const parts=[],seen=new Set();let total=0;
+  for(let j=first;j!=null&&j<0xfffffffa&&total<n;j=tab[j]){
+   check(!seen.has(j),'循环扇区');seen.add(j);
+   let pos=tab===fat?block(j):j*size;
+   check(pos<buf.length,'流不完整');let part=buf.subarray(pos,Math.min(pos+size,pos+n-total));total+=part.length;parts.push(part)
+  }
+  let out=new Uint8Array(total),ind=0;for(let p of parts){out.set(p,ind);ind+=p.length}return out
+ }
+ const dr=chain(U(48),u.length),dt=new DataView(dr.buffer);let root,book;
+ for(let p=0;p+128<=dr.length;p+=128){
+  const len=dt.getUint16(p+64,true);if(len<2||len>64)continue;
+  let name=wide.decode(dr.subarray(p,p+len-2)),e=[dt.getUint32(p+116,true),dt.getUint32(p+120,true)];
+  if(dr[p+66]===5)root=e;if(/^(Workbook|Book)$/i.test(name))book=e
+ }
+ check(book,'未发现可读工作表，请检查是否加密或转存为 .xlsx');
+ let data;
+ if(book[1]>=U(56))data=chain(...book);
+ else{
+  const fatbuf=chain(U(60),U(64)*sec),dv=new DataView(fatbuf.buffer);for(let k=0;k<fatbuf.length;k+=4)mini.push(dv.getUint32(k,true));
+  data=chain(book[0],book[1],chain(...root),small,mini)
+ }
+ const view=new DataView(data.buffer),s=p=>view.getUint16(p,true),d=p=>view.getUint32(p,true),sheets=[],strings=[];
+ const txt=(pos,n,b)=>b?wide.decode(data.subarray(pos,pos+2*n)):Array.from(data.subarray(pos,pos+n),c=>String.fromCharCode(c)).join('');
+ function shared(rec){
+  let i=0,pos=rec[0][0]+8,count=d(pos-4);
+  function next(){check(++i<rec.length,'旧表文本不完整');pos=rec[i][0]}
+  function byte(){while(pos>=rec[i][1])next();return data[pos++]}
+  const word=()=>byte()+byte()*256,integer=()=>word()+word()*65536;
+  for(let j=0;j<count;j++){
+   let left=word(),flags=byte(),uni=flags&1,runs=flags&8?word():0,ext=flags&4?integer():0,out='';
+   while(left>0){
+    if(pos>=rec[i][1]){next();uni=byte()&1}
+    let n=Math.min(left,Math.floor((rec[i][1]-pos)/(uni+1)));check(n>0,'无法识别旧表文字');
+    out+=txt(pos,n,uni);pos+=n*(uni+1);left-=n
+   }
+   for(let k=0;k<runs*4+ext;k++)byte();strings.push(out.trim())
+  }
+ }
+ let alt=false;
+ for(let p=0;p+4<=data.length;){
+  const id=s(p),n=s(p+2),a=p+4;p=a+n;if(id===10)break;
+  if(id===47)throw Error('工作簿受密码保护');
+  if(id===34)alt=!!s(a);
+  if(id===0x85&&data[a+5]===0)sheets.push({name:txt(a+8,data[a+6],data[a+7]&1),pos:d(a),hidden:!!data[a+4]});
+  if(id===252){
+   let rec=[[a,p]];while(p+4<=data.length&&s(p)===60){let e=p+4+s(p+2);rec.push([p+4,e]);p=e}shared(rec)
+  }
+ }
+ check(sheets.length,'没有可读的 Excel 97 工作表');
+ const rkbuf=new DataView(new ArrayBuffer(8));
+ function rk(x){rkbuf.setUint32(4,x&0xfffffffc,true);return ((x&2)?x>>2:rkbuf.getFloat64(0,true))/(x&1?100:1)}
+ async function load(i){
+  const dict=new Map(),merges=[];let formulas=0;
+  const put=(j,k,x)=>{if(x==null||x===''||k>1023)return;if(!dict.has(j))dict.set(j,[]);dict.get(j)[k]=String(x).trim()};
+  for(let p=sheets[i].pos;p+4<=data.length;){
+   let tag=s(p),len=s(p+2),a=p+4;p+=4+len;if(tag===10)break;if(len<6)continue;
+   if(tag===229){for(let z=0;z<s(a)&&z*8+10<=len;z++){let o=a+2+8*z;merges.push([s(o)+1,s(o+2)+1,s(o+4),s(o+6)])}continue}const row=s(a)+1,c=s(a+2);
+   if(tag===253)put(row,c,strings[d(a+6)]??'#单元格错误');
+   if(tag===0x203)put(row,c,view.getFloat64(a+6,true));
+   if(tag===638)put(row,c,rk(d(a+6)));
+   if(tag===189)for(let k=0;k<(len-6)/6;k++)put(row,c+k,rk(d(a+6+6*k)));
+   if(tag===6){formulas++;let value=s(a+12)===65535?(data[a+6]===2?'#单元格错误':''):view.getFloat64(a+6,true);put(row,c,value)}
+   if(tag===516)put(row,c,txt(a+9,s(a+6),data[a+8]&1))
+  }
+  return {rows:Array.from(dict,([n,a])=>({n,a})).sort((a,b)=>a.n-b.n),formulas,merges}
+ }
+ return {sheets,load,alt}
+}
+const crcTab=Array.from({length:256},(_,x)=>{for(let j=0;j<8;j++)x=(x>>>1)^((x&1)?0xedb88320:0);return x>>>0});
+function crc32(u){let c=0xffffffff;for(let b of u)c=crcTab[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zipStore(files){
+ let loc=[],dirs=[],offset=0,size=0,count=0;
+ for(const [path,txt] of Object.entries(files)){
+  let name=enc.encode(path),bytes=enc.encode(txt),crc=crc32(bytes),h=new Uint8Array(30+name.length),v=new DataView(h.buffer);
+  v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);v.setUint32(14,crc,true);
+  v.setUint32(18,bytes.length,true);v.setUint32(22,bytes.length,true);v.setUint16(26,name.length,true);h.set(name,30);
+  let D=new Uint8Array(46+name.length),dv=new DataView(D.buffer);dv.setUint32(0,0x02014b50,true);dv.setUint16(4,20,true);D.set(h.subarray(4,30),6);dv.setUint32(42,offset,true);D.set(name,46);
+  loc.push(h,bytes);dirs.push(D);offset+=h.length+bytes.length;size+=D.length;count++
+ }
+ let end=new Uint8Array(22),dv=new DataView(end.buffer);dv.setUint32(0,0x06054b50,true);dv.setUint16(8,count,true);dv.setUint16(10,count,true);dv.setUint32(12,size,true);dv.setUint32(16,offset,true);
+ return new Blob([...loc,...dirs,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+function workbook(sheets){
+ let ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pk='http://schemas.openxmlformats.org/package/2006/relationships',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.',f={},decl='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ let xml=x=>String(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ f['[Content_Types].xml']=decl+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+ct+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+ct+'styles+xml"/>'+sheets.map((x,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+ct+'worksheet+xml"/>').join('')+'</Types>';
+ f['_rels/.rels']=decl+'<Relationships xmlns="'+pk+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+ f['xl/workbook.xml']=decl+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>';
+ f['xl/_rels/workbook.xml.rels']=decl+'<Relationships xmlns="'+pk+'">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rIdStyle" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>';
+ f['xl/styles.xml']=decl+'<styleSheet xmlns="'+ns+'"><numFmts count="1"><numFmt numFmtId="165" formatCode="#,##0.00######"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Microsoft YaHei"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Microsoft YaHei"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF116554"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF1E2"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4">'+[0,2,3,0].map((fill,i)=>'<xf xfId="0" numFmtId="'+(i===3?165:0)+'" fontId="'+(i===1?1:0)+'" fillId="'+fill+'" borderId="0" applyFill="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ sheets.forEach(({rows,widths},i)=>{
+ let data=rows.map((row,j)=>'<row r="'+(j+1)+'" ht="'+(j===0?29:23)+'" customHeight="1">'+row.map((x,k)=>{
+  if(x===null||x===undefined)return '';
+  let numeric=typeof x==='bigint',v=numeric?fmt(x).replace('−','-'):String(x);
+  const asNum=typeof x==='number'||numeric&&v.replace(/[-.]/g,'').replace(/^0+|0+$/g,'').length<=15;
+  const s=!j?1:asNum&&typeof x==='number'&&!Number.isInteger(x)?3:false?2:0;
+  return '<c r="'+col(k)+(j+1)+'" s="'+s+'" '+(asNum?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is>')+'</c>'
+ }).join('')+'</row>').join('');
+ f['xl/worksheets/sheet'+(i+1)+'.xml']=decl+'<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+data+'</sheetData>'+(true?'<autoFilter ref="A1:'+col(widths.length-1)+rows.length+'"/>':'')+'</worksheet>'
+ });return zipStore(f)
+}
+
+async function openAny(f){
+ const sig=new Uint8Array(await f.slice(0,4).arrayBuffer());
+ return sig[0]===80&&sig[1]===75?openBook(f):oldBook(f)
+}
+const kinds=['运费','装车费','卸车费'],norm=x=>String(x??'').normalize('NFKC').replace(/\s+/g,'').trim(),NN=x=>norm(x).replace(/[,¥￥]/g,'').replace(/(?:元|吨|[tT])$/,'');
+function getType(...texts){
+ for(let s of texts){
+  if(/填包|包装费|入罐费|打包费/.test(s)&&!/运费|装车费|卸车费/.test(s))return '其他';
+  let a=/装车|装货费|装费|装车单价/.test(s),b=/卸车|卸货费|卸费|卸车单价/.test(s),c=/运费|运输|物流费|拉运|火运|送货费/.test(s);
+  if(/装卸车|装卸费|装卸明细/.test(s)&&!a&&!c)continue;
+  if(Number(a)+Number(b)+Number(c)===1)return a?'装车费':b?'卸车费':'运费'
+ }
+ return ''
+}
+function ym(text){let m=norm(text).match(/(?:^|[^\d])(20\d\d|2\d)(?:年|[._\-\/])(0?[1-9]|1[0-2])(?:[^\d]|$)/);if(m&&m[1].length===2&&!m[0].includes('年'))return null;return m?[m[1].length===2?2000+(+m[1]):+m[1],+m[2]]:null}
+function dateKey(x,alt){
+ let z=norm(x);if(/^\d{5}(\.\d+)?$/.test(z)&&+z>=30000&&+z<79000){let t=new Date((Math.floor(+z)-25569+(alt?1462:0))*86400000);return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]}
+ let a=z.match(/^(20\d\d)[年./\-]?(\d{1,2})[月./\-]?(\d{1,2})/)||z.match(/^(2\d)[年./\-](\d{1,2})[月./\-](\d{1,2})/);
+ if(a&&+a[2]>=1&&+a[2]<=12&&+a[3]>0&&+a[3]<=31)return [+a[1]<100?2000+(+a[1]):+a[1],+a[2],+a[3]];return null
+}
+const fold=s=>norm(s).toLowerCase(),parts=s=>String(s).split(/[,，;；、|\n]/).map(x=>x.trim()).filter(Boolean);
+const rSum=/^(?:(?:本月|本页|本期|本年|当日|当月|本日|当页|全月|全年|全表|总|本次|上页|本单|本组|本车|第\d+页|\d+月)?(?:合计|小计|累计|总计|共计|汇总|合共|总金额|结转|过次页|承前页))(?:$|[:（(¥￥\d元]|金额|数|吨|大写|小写)/;
+const plainNum=x=>{let t=norm(x).replace(/^[¥￥]/,'').replace(/(?:元|吨|[tT]|千克|公斤|kg|件|袋|个|箱|台)$/,'');if(/^\([0-9.,]+\)$/.test(t))t='-'+t.slice(1,-1);
+if(/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replaceAll(',','');
+if(!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(t))return null;
+return Number.isFinite(+t)&&Math.abs(+t)<1e16?+t:null};
+const moneyRound=x=>Math.round(x*1e8)/1e8;
+function empty(n){return Array(n).fill(null)}
+function plus(t,a){for(let j=0;j<a.length;j++)if(a[j]!==null)t[j]=moneyRound((t[j]??0)+a[j]);return t}
+function groupFor(path,batch,mode){
+ const dirs=path.split('/').slice(0,-1),root=dirs[0]||batch;
+ if(!dirs.length)return batch||'单独文件';
+ if(mode==='full')return dirs.join('/');
+ if(mode==='root')return root;
+ if(mode==='first')return dirs.slice(0,2).join('/');
+ if(mode==='second')return dirs.slice(0,3).join('/');
+ let n=dirs.findIndex(x=>/^(?:20\d{2}年?$|20\d{2}[.\-年_]\d{1,2}(?:\D|$)|\d{1,2}月份?|20\d{2}[（(])/.test(norm(x)));
+ let a=n<0?dirs:dirs.slice(0,n);return a.join('/')||root
+}
+
+
+const str=x=>String(x??'').trim(),copy=x=>JSON.parse(JSON.stringify(x)),fmt=x=>x==null?'—':x.toLocaleString('zh-CN',{maximumFractionDigits:8});
+const labels={g:'分类并筛选',t:'筛选及明细',s:'求和',u:'计量单位',d:'日期'};
+const material=['物料名称','g','品名，物料，材料名称，产品名称，货物名称，商品名称，物资名称，货品名称，货名，货物，采购品名，品种'];
+const route=['路线','g','线路，运输路线，运输线路，发运路线，发运线路，运输区间，起止地，运输路段，起讫地点，运输路径'];
+const unitField=['单位','u','计量单位，数量单位，单位名称'];
+const freight=[route,[material[0],'t',material[2]],['承运方','t','承运商，承运人，运输公司，承运单位，承运公司'],['日期','d','装车时间，装货时间，装车日期，装货日期，过磅日期，发货日期，作业日期，卸车日期，运输日期'],['车牌号','t','车号，车牌'],['吨数','s','结算吨数，结算数量(吨)，结算重量(吨)，结算数(吨)'],['金额','s','运费金额，运费，运费合计，合计金额，结算金额，装车费金额，卸车费金额，装车费，卸车费，装卸费，装卸费金额']];
+const templates={
+ buy:['采购汇总','物料、供应商与税别',[material,['供应商','g','供方，供应商名称，供货商，供货单位，供应单位，供方名称，卖方名称'],[route[0],'t',route[2]],['规格型号','t','规格，型号，产品规格'],unitField,['采购日期','d','采购时间，入库日期，单据日期，业务日期，日期，收货日期，订单日期'],['采购数量','s','数量，购入量，采购量，采购数，入库数量，入库量，实收数量，实收量，吨数'],['含税金额','s','价税合计，含税总额，含税总价，含税采购金额，采购金额(含税)，金额(含税)，价税合计金额'],['未税金额','s','不含税金额，未税总价，不含税总价，不含税合计，金额(不含税)，税前金额，采购金额(不含税)'],['金额（税别未明）','s','金额，合计金额，采购金额，合价，总金额，总价']]],
+ freight:['运费汇总','按路线、吨数和金额统计',freight],
+ load:['装卸费汇总','装车和卸车分开统计',freight.map((r,i)=>i===0?[r[0],'t',r[2]]:r)],
+ plate:['车牌去重','一列就能统计次数',[['车牌号','g','车号，车牌，车辆号，车牌号码，车辆号牌，车牌编号，运输车牌号，车辆牌照']]],
+ any:['自定义汇总','自己填写表头及用途',[material,[route[0],'t',route[2]],unitField,['日期','d','业务日期，时间'],['数量','s',''],['金额','s','']]]
+};
+function init(k){
+ const [name,sub,data]=templates[k],fee=['load','freight'].includes(k);
+ return {k,name,fields:data.map(([n,r,a])=>({n,r,a})),fee,folder:fee,pathMode:'auto',byMonth:fee,start:'',end:'',fileKey:'',sheetKey:'',rules:[],conditions:[],dupe:true}
+}
+const sums=()=>c.fields.flatMap((f,i)=>f.r==='s'?[i]:[]),filters=()=>c.fields.flatMap((f,i)=>'gtu'.includes(f.r)?[i]:[]),money=s=>/金额|价税|总价|费用|货款|总额|合价|税额|费$/.test(s);
+const unitEnd=/(?:\(|\/)(吨|千克|公斤|公吨|克|kg|t|元|人民币元|只|袋|桶|双|套|个|件|包|箱|台|块|张|支|根|米|平方米|立方米|车|次|批|卷|m²|m³)\)?$/i;
+const canonUnit=s=>/^(公斤|kg|千克)$/i.test(s)?'千克':/^(公吨|t|吨)$/i.test(s)?'吨':norm(s);
+function tax(x){return /未税|不含税|未含税|税前|除税/.test(x)?1:/含税|价税|税后/.test(x)?2:0}
+const isPlate=f=>/^(?:车号|车辆号|车牌|车牌号|车牌号码|车辆号牌|车牌编号|运输车牌号|车辆牌照)$/.test(norm(f.n));
+const counting=()=>!c.fields.some(f=>f.r==='s');
+function countFields(){
+ for(const role of ['g','t','u','d']){
+  const a=c.fields.flatMap((f,i)=>f.r===role?[i]:[]);
+  if(a.length)return a
+ }
+ return []
+}
+const missingColumn=()=>counting()?'未匹配计数列':'未匹配求和列';
+function validate(z){
+ let seen=new Set();check(str(z.name),'请填写方案名称。');
+ check(z.fields.length>0&&z.fields.length<=32,'请填写 1 至 32 个字段。');
+ if(z.fields.length===1&&z.fields[0].r==='s'&&isPlate(z.fields[0]))z.fields[0].r='g';
+ for(let f of z.fields){
+  check(str(f.n)&&Object.hasOwn(labels,f.r),'请填写所有字段名并选择用途。');
+  for(let k of new Set([f.n,...parts(f.a)].map(fold))){check(!seen.has(k),'表头或别名「'+k+'」有重复，请只填写一次。');seen.add(k)}
+ }
+ for(let r of ['u','d'])check(z.fields.filter(f=>f.r===r).length<=1,'日期和单位分别只能设一列。');
+ check(!z.start||!z.end||z.start<=z.end,'结束日期早于开始日期。')
+}
+async function ingest(f,path){
+ let file={path,sheets:[]};
+ try{
+  let b=await openAny(f);file.alt=!!b.alt;
+  for(let [i,meta] of b.sheets.entries()){
+   let s={name:meta.name,hidden:!!meta.hidden,rows:[],merges:[]};
+   try{Object.assign(s,await b.load(i))}catch(e){s.error=e.message}file.sheets.push(s)
+  }
+  const a=enc.encode(JSON.stringify([file.alt,file.sheets]));file.hash=[a.length,crc32(a),crc32(a.subarray(0,Math.floor(a.length/2)))].join(':')
+ }catch(e){file.sheets=[{name:'读取失败',rows:[],error:e.message}]}
+ return file
+}
+function makeGrid(s){
+ const rows=new Map(s.rows.map(r=>[r.n,r.a])),max=s.rows.at(-1)?.n||1,width=s.rows.reduce((a,r)=>Math.max(a,r.a.length),1),spans=new Map();
+ for(let m of s.merges||[])for(let j=m[2];j<=Math.min(m[3],width-1);j++){
+  if(!spans.has(j))spans.set(j,[]);spans.get(j).push(m)
+ }
+ for(let a of spans.values())a.sort((x,y)=>x[0]-y[0]);
+ function span(n,j){
+  let a=spans.get(j);if(!a)return;
+  let l=0,h=a.length;while(l<h){let m=(l+h)>>1;if(a[m][0]<=n)l=m+1;else h=m}
+  if(l&&a[l-1][1]>=n)return a[l-1]
+ }
+ function read(n,j,fill=true){
+  let v=str(rows.get(n)?.[j]);if(v||!fill)return v;
+  let m=span(n,j);return m?str(rows.get(m[0])?.[m[2]]):''
+ }
+ return {read,max,width,span,rows}
+}
+function headers(g,a,b){
+ return Array.from({length:g.width},(_,j)=>{
+  let h=[];for(let i=a;i<=b;i++){let x=norm(g.read(i,j));if(x&&!h.includes(x))h.push(x)}
+  if(h.length>1&&unitEnd.test('('+h.at(-1)+')')){let u=h.pop();h[h.length-1]+='('+u+')'}
+  return h.join(' / ')
+ })
+}
+let lookup;
+function score(h,f,i){
+ if(!h)return 0;
+ let full=fold(h.split(' / ').join('')),last=fold(h.split(' / ').at(-1)),root=full.replace(unitEnd,''),leaf=last.replace(unitEnd,''),want=tax(f.n),t=tax(full);
+ if(want&&t&&want!==t)return 0;
+ if(t&&!want&&money(f.n)&&!lookup[i].some(x=>tax(x)===t))return 0;
+ let best=0;
+ for(let k of lookup[i]){
+  let z=full===k?10:root===k?9:last===k?8:leaf===k?7:t&&want===t&&/^(金额|总价|合价)$/.test(leaf)?6:0;
+  if(z)best=Math.max(best,z+(k===lookup[i][0]?0.3:0))
+ }
+ return best
+}
+function match(hs){
+ let map=[],amb=[],used=new Map();
+ c.fields.forEach((f,i)=>{
+  let scores=hs.map(h=>score(h,f,i)),v=Math.max(...scores,0),j=scores.indexOf(v);map[i]=-1;
+  if(!v)return;
+  if(scores.filter(x=>x===v).length>1||used.has(j)){amb.push(i);return}
+  if(f.r==='s'&&scores.filter(x=>x>0).length>1)amb.push(i);
+  map[i]=j;used.set(j,i)
+ });
+ return {map,amb}
+}
+const sign=hs=>JSON.stringify(hs.map(fold));
+function autoHeader(o){
+ let best=-100,a=o.s.rows[0].n,b=a;
+ for(let r of o.s.rows.slice(0,80)){
+  const cells=r.a.filter(x=>str(x));if(!cells.length||cells.filter(x=>plainNum(x)!=null).length>=Math.ceil(cells.length*.5))continue;
+  for(let i=r.n;i>=Math.max(1,r.n-3);i--){
+   let first=o.g.rows.get(i);if(!first)continue;
+   const extension=o.s.merges?.some(([t,d,l,j])=>i===t&&(d>=r.n||j>l&&j<o.g.width-1));
+   if(i<r.n&&first.filter(Boolean).length<2&&!extension)continue;
+   const hs=headers(o.g,i,r.n),{map,amb}=match(hs);
+   let v=map.reduce((z,j,k)=>z+(j>=0?(c.fields[k].r==='s'?14:5)+score(hs[j],c.fields[k],k)*.1:0),0)+amb.length*2-(r.n-i)*1.7+(i<r.n&&extension?2.8:0)+Math.min(9,cells.length)*.15;
+   if(i<r.n&&hs.some(h=>h.split(' / ').some(x=>plainNum(x)!=null)))v-=10;
+   if(c.rules.some(t=>t.sig===sign(hs)))v+=1000;
+   if(v>best){best=v;a=i;b=r.n}
+  }
+ }
+ Object.assign(o,{a,b,first:b+1,last:o.g.max})
+}
+function mapHeader(o,keep=false){
+ o.hs=headers(o.g,o.a,o.b);o.sig=sign(o.hs);
+ const rule=c.rules.find(t=>t.sig===o.sig);
+ if(!keep)Object.assign(o,rule?{map:rule.map.slice(),amb:[]}:match(o.hs),{manual:false,rule:!!rule});
+ const h=o.s.rows.filter(r=>r.n<o.a).slice(-3).map(r=>r.a.join(' ')).join(' '),dirs=o.file.path.split('/').reverse();
+ o.kind=getType(o.s.name,o.hs.filter(x=>/装车费|卸车费|运费金额/.test(x)).join(' '),h,dirs[0])||'未分类';
+ let tag=[o.s.name,...dirs,h].map(ym).find(Boolean),y=tag?.[0]||[o.s.name,...dirs,h].join(' ').match(/20\d\d/)?.[0],m=+norm(o.s.name).match(/(?:^|\D)(1[0-2]|0?[1-9])月/)?.[1]||tag?.[1]||+(dirs.join(' ').match(/(?:^|\D)(1[0-2]|0?[1-9])月/)?.[1]||0);
+ o.period=y?y+(m?'-'+String(m).padStart(2,'0'):''):''
+}
+const chosen=o=>counting()?countFields().every(i=>o.map[i]>=0):sums().some(i=>o.map[i]>=0);
+function exclude(o){
+ if(o.skip)return o.skip;
+ const fn=o.file.path.split('/').pop();
+ if(c.fileKey&&!parts(c.fileKey).some(t=>fn.includes(t)))return '文件名未命中';
+ if(c.sheetKey&&!parts(c.sheetKey).some(t=>o.s.name.includes(t)))return '分表名未命中';
+ if(o.file.duplicate&&c.dupe)return '重复工作簿';
+ if(o.s.hidden)return '隐藏分表';
+ if(/副本|作废|备份|模板/.test(fn))return '疑似副本';
+ if(/汇总|总表|合计表|透视|目录|统计表/.test(o.s.name))return '疑似汇总页';
+ if(!chosen(o))return missingColumn();return ''
+}
+function lost(o){
+ const amounts=sums().filter(i=>money(c.fields[i].n)),xs=sums().filter(i=>o.map[i]<0&&!amounts.includes(i)).map(i=>c.fields[i].n);
+ if(amounts.length&&amounts.every(i=>o.map[i]<0))xs.push('金额');
+ return xs
+}
+const snapshot=o=>Object.fromEntries(['a','b','first','last','map','manual','rule','enabled','amb','month','u','type'].map(k=>[k,o[k]]));
+function rebuild(saved={}){
+ lookup=c.fields.map(f=>[f.n,...parts(f.a)].map(fold));views=[];let seen=new Set();
+ for(let file of files){
+  let id=JSON.stringify([file.path.split('/').slice(0,-1),file.hash]);file.duplicate=!!file.hash&&seen.has(id);
+  if(!/副本|作废|备份|模板/.test(file.path.split('/').pop()))seen.add(id);
+  for(let s of file.sheets){
+   let o={file,s,id:views.length,g:makeGrid(s),key:JSON.stringify([file.path,s.name,file.hash]),skip:s.error||(!s.rows.length?'空表':''),enabled:false,month:'',u:'',type:'',map:[],amb:[],hs:[]};
+   if(!o.skip){
+    let old=saved[o.key];
+    if(old&&old.map.length===c.fields.length&&Number.isInteger(old.a)&&Number.isInteger(old.b)&&old.a>0&&old.b-old.a<16&&old.b>=old.a){
+     Object.assign(o,snapshot(old));mapHeader(o,true)
+    }else{autoHeader(o);mapHeader(o);o.enabled=!exclude(o)}
+   }
+   views.push(o)
+  }
+ }
+ cur=Math.max(0,views.findIndex(v=>v.enabled));zoom=0
+}
+const maps=()=>Object.fromEntries(views.filter(o=>!o.skip).map(o=>[o.key,snapshot(o)]));
+function remember(o){
+ if(!o.skip&&chosen(o)&&o.hs.some(Boolean))c.rules=[...c.rules.filter(t=>t.sig!==o.sig),{sig:o.sig,map:o.map.slice()}]
+}
+function plan(){
+ for(let o of views)if(o.manual&&o.enabled)remember(o);
+ return copy(c)
+}
+
+let records=[],stats=[],issues=[],tabs=[],result=[],matched=[],summary=[];
+const valkey=x=>str(x).normalize('NFKC'),pad=x=>String(x).padStart(2,'0');
+function collect(){
+ records=[];issues=[];stats=[];
+ const ids=sums(),date=c.fields.findIndex(f=>f.r==='d'),uid=c.fields.findIndex(f=>f.r==='u'),counter=ids.length===0,countIds=counter?countFields():[];
+ for(let o of views){
+  const {s,g,file,map}=o,stat={o,skip:o.enabled?'':exclude(o)||'手动排除',omitted:0,out:0,count:0,hit:0};stats.push(stat);
+  if(!o.enabled)continue;
+  const warn=(n,t,action='请核实')=>issues.push([file.path,s.name,n,action,t]);
+  if(!chosen(o)){stat.skip=missingColumn();warn(o.b,stat.skip,'整表排除');continue}
+  if(lost(o).length)warn(o.b,'未匹配 '+lost(o).join('、')+'，只合计已选字段');
+  if(o.amb.length)warn(o.b,'以下字段有多个候选列，请确认 '+o.amb.map(i=>c.fields[i].n).join('、'));
+  if(file.duplicate)warn('—','勾选了同目录的重复工作簿');
+  let folder=groupFor(file.path,'单独文件',c.pathMode),kind=o.type||o.kind;
+  if(c.fee&&kind==='未分类')warn('—','费用类别未识别，建议指定');
+  for(let i of ids)if(map[i]>=0){
+   let h=o.hs[map[i]],f=c.fields[i];
+   if(c.fee&&f.n==='吨数'&&!h.includes('结算'))warn(o.b,'吨数未标明结算口径，需复核');
+   if(tax(f.n)&&tax(f.n)!==tax(h))warn(o.b,f.n+' 与原表税别标注不一致')
+  }
+  const inferred=ids.filter(i=>map[i]>=0&&!money(c.fields[i].n)).map(i=>{let h=norm(o.hs[map[i]]);return h.match(unitEnd)?.[1]||(/吨数|吨位/.test(h)?'吨':'')}).filter(Boolean);
+  const header=g.rows.get(o.b)?.map(fold)||[],total=empty(ids.length),last=empty(ids.length);
+  let unitMissing=false,repeated=false,unknownTime=false;const missing=new Set();
+  for(let row of s.rows){
+   const {n,a}=row;if(n<o.first||n>o.last)continue;
+   const repeat=a.filter((x,j)=>x&&fold(x)===header[j]).length;
+   if(repeat&&repeat>=Math.min(2,header.filter(Boolean).length)){stat.omitted++;repeated=true;continue}
+   let raw=map.map((j,i)=>j<0?'':g.read(n,j,c.fields[i].r!=='s')),nums=ids.map(i=>plainNum(raw[i]));
+   if(a.some(x=>rSum.test(norm(x))||/^.{1,16}(小计|合计|总计)[:：]?$/.test(norm(x)))||ids.some(i=>row.sums?.includes(map[i]))){
+    stat.omitted++;nums.forEach((x,k)=>{if(x!=null)last[k]=x});continue
+   }
+   for(let [k,i] of ids.entries()){
+    if(map[i]<0)continue;
+    let span=g.span(n,map[i]);
+    if(span&&span[0]<span[1]){
+     if(nums[k]!=null)warn(n,'跨多行合并的 '+c.fields[i].n+'（'+raw[i]+'）无法分摊，未纳入该项','合并值未计');nums[k]=null
+    }else if(nums[k]==null&&raw[i]&&!/^[-—/]+$/.test(raw[i]))warn(n,c.fields[i].n+' 无法识别为数字，可能为文本或未计算的公式','该项未计')
+   }
+   const original=counter?raw.slice():null;
+   if(counter){
+    let valid=true;
+    for(let i of countIds){
+     const value=str(raw[i]),j=map[i];
+     if(!value||/^[-—–/]+$/.test(value)){valid=false;break}
+     if(/^#(?:未计算公式|单元格错误|N\/A|REF!|VALUE!|DIV\/0!)/i.test(value)||
+        /^(?:制表人?|审核人?|复核人?|经办人?|签字|备注|负责人|签收人?|合计|小计|总计)(?:[:：]|$)/.test(norm(value))||
+        (isPlate(c.fields[i])&&/^(?:\*+|无|暂无|无车牌|待定|待填|未知)$/.test(norm(value)))){
+      warn(n,c.fields[i].n+' 为占位符、表尾或错误值，未计入','该行未计');valid=false;break
+     }
+     if(lookup[i].includes(fold(value))&&o.hs[j].split(' / ').some(x=>fold(x)===fold(value))){valid=false;repeated=true;break}
+     raw[i]=isPlate(c.fields[i])?norm(value).toUpperCase():value
+    }
+    if(!valid){stat.omitted++;continue}
+   }else if(!nums.some(v=>v!=null))continue;
+   let dk=dateKey(raw[date],file.alt),day=dk?dk.map(pad).join('-'):'',p=o.month||((c.byMonth&&o.period.length===7)?o.period:day.slice(0,7)||o.period);
+   if(day&&new Date(Date.UTC(...[dk[0],dk[1]-1,dk[2]])).toISOString().slice(0,10)!==day){day='';p=o.month||o.period}
+   let exact=!o.month&&day&&(!c.byMonth||o.period.length!==7),lo=exact?day:p.length===7?p+'-01':p?p+'-01-01':'',hi=exact?day:p.length===7?new Date(Date.UTC(+p.slice(0,4),+p.slice(5),0)).toISOString().slice(0,10):p?p+'-12-31':'';
+   if(c.start||c.end){
+    if(!lo||(c.start&&lo<c.start)||(c.end&&hi>c.end)){
+     stat.out++;if(!lo||!(c.start&&hi<c.start||c.end&&lo>c.end))warn(n,'日期无法确定是否在所选期间内','该行未计');continue
+    }
+   }
+   if(date>=0&&day)raw[date]=day;
+   if(!p||p.length<7)unknownTime=true;
+   if(uid>=0){
+    let suffix=ids.filter(i=>!money(c.fields[i].n)).map(i=>raw[i].match(/(?:吨|千克|公斤|kg|件|袋|个|箱|台)$/i)?.[0]).find(Boolean),u=canonUnit(o.u||raw[uid]||suffix||inferred[0]||'');
+    if(!u)unitMissing=true;
+    if(!o.u&&u&&[...inferred,suffix].some(z=>z&&canonUnit(z)!==u))warn(n,'计量单位不一致，采用 '+u+'，请核实');
+    raw[uid]=u||'单位未注明'
+   }
+   ids.forEach((i,k)=>raw[i]=nums[k]);c.fields.forEach((f,i)=>{if(f.r==='g'&&!raw[i])missing.add(f.n)});
+   stat.count++;plus(total,nums);
+   records.push({raw,original,nums,folder,kind,month:p.length===4?p+'-未定':p||'年月未定',stat,n})
+  }
+  if(!stat.out)last.forEach((v,k)=>{if(v!=null&&total[k]!=null&&Math.abs(v-total[k])>.010001)warn('—',c.fields[ids[k]].n+' 筛选前合计 '+fmt(total[k])+' 与末个小计或合计 '+fmt(v)+' 不同')});
+  if(repeated)warn('—','已跳过重复表头，请确认分段列顺序相同');
+  if(missing.size)warn('—','部分记录缺少 '+[...missing].join('、')+'，按未注明分类');
+  if(unitMissing)warn('—','缺少计量单位，已单独分类');
+  if(unknownTime)warn('—','部分明细无法确定月份，已单列');
+  if(!stat.count)stat.skip=stat.out?'所选期间无数据':counter?'没有有效计数值':'没有有效数值'
+ }
+}
+function conditions(){
+ return c.conditions.map(t=>({...t,i:c.fields.findIndex(f=>f.n===t.name&&'gtu'.includes(f.r)),set:new Set(t.values.map(valkey))}))
+}
+function selectRows(){
+ const rules=conditions();
+ matched=records.filter(r=>rules.every(t=>{
+  if(t.i<0||r.stat.o.map[t.i]<0&&!(c.fields[t.i].r==='u'&&r.raw[t.i]&&r.raw[t.i]!=='单位未注明'))return false;
+  let x=valkey(r.raw[t.i]);return x&&(t.mode==='has'?t.values.some(v=>x.includes(valkey(v))):t.set.has(x))
+ }));
+ return matched
+}
+const readable=t=>t.name+(t.mode==='has'?' 包含 ':' 为 ')+t.values.join(' 或 ');
+function group(rs,get){
+ const m=new Map();for(let r of rs){
+  let keys=get(r),key=JSON.stringify(keys),v=m.get(key);
+  if(!v){v={keys,tot:empty(r.nums.length),num:0};m.set(key,v)}
+  plus(v.tot,r.nums);v.num++
+ }
+ return Array.from(m.values()).sort((a,b)=>a.keys.join(' ').localeCompare(b.keys.join(' '),'zh-CN',{numeric:true}))
+}
+function summarize(){
+ let rows=selectRows(),checks=issues.slice(),rules=conditions(),ids=sums(),dims=c.fields.flatMap((f,i)=>'gu'.includes(f.r)?[i]:[]),uid=c.fields.findIndex(f=>f.r==='u');
+ let counter=!ids.length,counts=counter?countFields():[];
+ if(counter)dims=counts;
+ let dimsHead=[...(c.folder?['文件夹']:[]),...(c.fee?['费用类别']:[]),...dims.map(i=>c.fields[i].n)],unitHead=uid<0?[]:[c.fields[uid].n];
+ let fee=r=>c.fee?[r.kind]:[],unit=r=>uid<0?[]:[r.raw[uid]],key=r=>[...(c.folder?[r.folder]:[]),...fee(r),...dims.map(i=>r.raw[i]||'未注明')];
+ let active=ids.flatMap((i,j)=>rows.some(r=>r.nums[j]!=null)?[j]:[]);if(!active.length)active=ids.map((i,j)=>j);
+ let titles=active.map(j=>c.fields[ids[j]].n),table=(name,head,rows)=>({name,head,rows}),aggregate=(name,head,get)=>table(name,[...head,counter?'出现次数':'明细行数',...titles],group(rows,get).map(v=>[...v.keys,v.num,...active.map(j=>v.tot[j])]));
+ const countNames=counts.map(i=>c.fields[i].n),countKeys=r=>counts.map(i=>r.raw[i]);
+ const yearlyMetrics=counter?[-1]:active;
+ let yearMap=new Map();stats.forEach(st=>st.hit=0);
+ for(let r of rows){
+  r.stat.hit++;let y=r.month.startsWith('年月')?'年份未定':r.month.slice(0,4),m=+r.month.slice(5),pos=m>=1&&m<=12?m-1:12;
+  for(let [q,j] of yearlyMetrics.entries()){
+   let v=counter?1:r.nums[j];if(v==null)continue;
+   let ks=[y,...key(r),counter?'出现次数':titles[q]],k=JSON.stringify(ks);
+   if(!yearMap.has(k))yearMap.set(k,{ks,vs:empty(14)});
+   let a=yearMap.get(k).vs;for(let t of [pos,13])a[t]=moneyRound((a[t]||0)+v)
+  }
+ }
+ const fileStats=stats.map(st=>{
+  let o=st.o,missing=rules.filter(t=>o.map[t.i]<0&&c.fields[t.i]?.r!=='u').map(t=>t.name);
+  if(!st.skip&&missing.length)checks.push([o.file.path,o.s.name,'—','整表排除','缺少筛选列 '+missing.join('、')]);
+  return [st.skip||(missing.length?'缺筛选列':st.hit?'已计入':'未命中'),o.file.path,o.s.name,o.skip?'':o.a+'–'+o.b,st.omitted,st.out,st.count,st.count-st.hit,st.hit,...c.fields.map((_,i)=>o.map[i]>=0?col(o.map[i])+' '+o.hs[o.map[i]]:'—')]
+ });
+ let detail=rows.map(r=>[r.folder,...fee(r),r.month,...(r.original||r.raw),r.stat.o.file.path,r.stat.o.s.name,r.n]);
+ tabs=[counter?aggregate('去重清单',countNames,countKeys):aggregate('分类汇总',dimsHead,key),
+ table('全年分月',['年份',...dimsHead,'汇总项',...Array.from({length:12},(_,i)=>i+1+'月'),'月份未定','全年合计'],Array.from(yearMap.values()).map(o=>[...o.ks,...o.vs])),
+ aggregate('月度汇总',['归属月份',...dimsHead],r=>[r.month,...key(r)]),
+ aggregate('文件夹汇总',['文件夹',...(c.fee?['费用类别']:[]),...(counter?countNames:unitHead)],r=>[r.folder,...fee(r),...(counter?countKeys(r):unit(r))]),
+ table('合并明细',['文件夹',...(c.fee?['费用类别']:[]),'归属月份',...c.fields.map(f=>f.n),'源文件','分表','原行号'],detail),
+ table('分表清单',['状态','源文件','分表','表头行',counter?'跳过空值等行':'跳过表头及合计','期间排除','筛选前','筛选排除','已计入',...c.fields.map(f=>f.n+'对应列')],fileStats),
+ table('待检查',['源文件','分表','原行号','处理方式','核对说明（含筛选前原表）'],checks),
+ table('汇总设置',['字段或设置','用途','别名或取值'],[['方案','名称',c.name],...rules.flatMap(t=>t.values.map(v=>[t.name,t.mode==='has'?'包含任一':'等于任一',v])),['日期','含首尾',(c.start||'不限')+' 至 '+(c.end||'不限')],['日期依据','优先',c.byMonth?'结算月份':'明细日期'],['文件名','包含任一',c.fileKey||'不限'],['分表名','包含任一',c.sheetKey||'不限'],...c.fields.map(f=>[f.n,labels[f.r],f.a])])];
+ if(counter){
+  let n=tabs[0].rows.length,plate=counts.length===1&&isPlate(c.fields[counts[0]]);
+  tabs[0].rows.sort((a,b)=>b.at(-1)-a.at(-1));
+  summary=[[plate?'不同车牌数':'去重后',fmt(n)+(plate?' 个':' 项')],['出现两次及以上',fmt(tabs[0].rows.filter(r=>r.at(-1)>1).length)+' 项']];
+  tabs[7].rows.push(['按行计数',countNames.join('、'),'跨文件按所选字段去重，出现次数为命中的有效明细行数。车牌忽略空格、大小写和全半角差异。']);
+  return
+ }
+ let amounts=group(rows,()=>[])[0],by=group(rows,unit);
+ summary=active.map((j,q)=>[titles[q],uid>=0&&!money(titles[q])?by.filter(x=>x.tot[j]!=null).map(x=>fmt(x.tot[j])+' '+x.keys[0]).join(' / ')||'—':fmt(amounts?.tot[j])])
+}
+
+
+const $=x=>document.getElementById(x),app=$('app'),dlg=$('dlg'),E=x=>String(x??'').replace(/[&<>"']/g,y=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[y]));
+const B=(a,s,k='',disabled=false)=>'<button type="button" data-act="'+E(a)+'" class="'+k+'" '+(disabled?'disabled':'')+'>'+E(s)+'</button>',opt=(v,s,x)=>'<option value="'+E(v)+'" '+(String(v)===String(x)?'selected':'')+'>'+E(s)+'</option>',opts=(map,x)=>Object.entries(map).map(([v,s])=>opt(v,s,x)).join(''),pill=(s,k='')=>'<span class="pill '+k+'">'+E(s)+'</span>',ck=(id,s,v)=>'<label class="check"><input id="'+id+'" type="checkbox" '+(v?'checked':'')+'>'+E(s)+'</label>',field=(id,t,x='',type='text',ph='')=>'<label>'+E(t)+'<input id="'+id+'" type="'+type+'" value="'+E(x)+'" placeholder="'+E(ph)+'"></label>';
+let c=init('buy'),files=[],views=[],cur=0,zoom=0,note='',demo=false,stage=0,search='',scope='all',page=0,tab=0,query='',draft,plans=[],timer,waiting=[],busy=false,stop=false;
+const storage='excel-select-plans-1';try{plans=JSON.parse(localStorage.getItem(storage)||'[]')}catch{}
+function tip(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',4100)}
+function modal(s,h,foot='',small=false){dlg.style.width=small?'min(570px,94vw)':'';dlg.innerHTML='<div class="row"><h2>'+E(s)+'</h2>'+B('close','关闭','link')+'</div>'+h+'<div class="end"><span class="error" id="err"></span>'+foot+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function error(e){if(dlg.open)$('err').textContent=e.message;else tip(e.message)}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name.replace(/[<>:"/\\|?*]/g,'_');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function json(data,name){download(new Blob([JSON.stringify(data)],{type:'application/json'}),name+'.json')}
+const steps=i=>'<div class="steps">'+['选择方案','核对表头','筛选明细','查看汇总'].map((t,j)=>'<'+(i===j?'b':'span')+'><em>'+(j+1)+'</em>'+t+'</'+(i===j?'b':'span')+'>').join('<i></i>')+'</div>';
+const bottom=()=>'<div class="row footer"><div class="flex">'+B('reset','新建','link mini')+B('save','保存方案','mini')+B('backup','保存进度','mini')+'</div><small>进度文件包含原始数据，请妥善保管。</small><div>'+B('help','统计规则','link mini')+B('prompt','制作提示词','link mini')+'</div></div>';
+const more=()=>B('fd','追加文件夹')+B('ff','追加文件');
+function title(i,h,sub,actions){stage=i;return '<div class="bar"><div><h1 class="title">'+E(h)+'</h1><small>'+E(sub)+'</small></div>'+steps(i)+'<div class="flex">'+actions+'</div></div>'}
+function home(){
+ stage=0;
+ const chips=(s,roles,cls)=>'<div class="chips"><small>'+s+'</small><div class="flex">'+(c.fields.filter(f=>roles.includes(f.r)).map(f=>pill(f.n,cls)).join('')||'未设置')+'</div></div>';
+ const icons={plate:'M3 6h18v12H3z M6 10h2m3 0h7M6 14h12',buy:'M2 4h3l3 12h11l3-9H6 M10 20h.3m7 0h.3',freight:'M2 6h12v11H2z M14 10h5l3 4v3h-8 M6 19h1m10 0h1',load:'M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5M12 12v10',any:'M3 6h5m4 0h9M3 17h11m5 0h2 M12 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0'};
+ app.innerHTML='<div class="start"><div class="row intro"><div><div class="eyebrow">多文件汇总</div><h1>把不同格式的表格汇总到一起</h1><p>按物料、路线筛选并加总数值，也可以只选一列，提取去重清单并统计次数。</p></div>'+steps(0)+'</div><div class="choices">'+Object.entries(templates).map(([k,[n,sub]])=>'<button class="preset '+(k===c.k?'picked':'')+'" data-act="preset:'+k+'"><span class="symbol"><svg viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg></span><span><b>'+n+'</b><small>'+sub+'</small></span></button>').join('')+'</div>'+
+ '<div class="grid"><section class="panel pad"><div class="row"><h2>'+E(c.name)+'</h2>'+B('cfg','编辑字段','soft mini')+'</div>'+(counting()?'<div class="chips"><small>按以下字段去重计数</small><div class="flex">'+countFields().map(i=>pill(c.fields[i].n,'blue')).join('')+'</div></div><p class="hint">同一项跨文件只列一次，同时统计出现次数。无需添加数字列。</p><small>通过「编辑字段」也能统计物料、路线或其他列。</small>':chips('按这些字段分类','gu','blue')+chips('分别求和','s','')+chips('其他筛选或日期字段','td','grey'))+'<div class="row sep"><small>'+E((c.start||c.end?(c.start||'不限')+' 至 '+(c.end||'不限'):'全部日期')+' · '+(c.folder?'按文件夹分类':'跨文件夹汇总'))+'</small>'+B('cfg','设置范围','link mini')+'</div></section>'+
+ '<section class="panel pad"><div class="row"><h2>导入原始表格</h2>'+pill('支持多个分表')+'</div><div class="drop"><svg class="folder" viewBox="0 0 24 24"><path d="M3 18V5q0-2 2-2h5l2 3h7q2 0 2 2v2M3 19l2-9h17l-2 10H4z"/></svg><div><h3>选择文件夹，或拖入多个 Excel 文件</h3><p class="small">支持 .xlsx、.xlsm、常见 .xls 和部分 .et</p></div><div class="flex">'+B('fd','选择文件夹','primary')+B('ff','选择文件')+'</div></div><div class="row"><small>下个月接着追加？</small>'+B('restore','恢复进度','link mini')+'</div></section></div>'+
+ '<div class="demo"><span class="play">▷</span><div><h3>用三份采购表体验一次</h3><p>从多种物料中筛选石粉，再看不同路线的采购量。无需准备文件。</p></div>'+B('sample','体验采购样例 →')+'</div><div class="row footer"><small>本机离线读取，不改动源文件。</small><div>'+B('prompt','制作提示词','link mini')+B('help','统计规则','link mini')+'</div></div></div>'
+}
+function config(){
+ draft=copy(c);modal('设置汇总方案','<div class="settings">'+field('name','方案名称',c.name)+'<label>日期依据<select id="byMonth">'+opts({0:'优先用明细日期',1:'优先用表名、文件或目录月份'},+c.byMonth)+'</select></label>'+field('start','开始日期',c.start,'date')+field('end','结束日期',c.end,'date')+'</div><div class="flex">'+ck('folder','按文件夹分类',c.folder)+ck('fee','区分运费、装车、卸车',c.fee)+ck('dupe','排除同目录重复工作簿',c.dupe)+'</div><div class="settings"><label>目录层级<select id="pathMode">'+opts({auto:'按月份目录的上级',root:'所选根目录',first:'第一级子目录',second:'第二级子目录',full:'完整路径'},c.pathMode)+'</select></label>'+field('fileKey','文件名关键词',c.fileKey,'text','多个用逗号分隔')+field('sheetKey','分表名关键词',c.sheetKey,'text','留空不限')+'</div><div class="row sep"><h3>字段与对应表头</h3>'+B('add','＋ 添加字段','soft mini')+'</div><p>只统计一列时，选「分类并筛选」即可去重并统计次数。要加总数字才选「求和」。完全空白的字段行将自动忽略。</p><div class="field small"><span>输出列名</span><span>用途</span><span>原表中的别名，用逗号分隔</span></div><div id="fields"></div><p>修改字段会重新匹配表头，请再次核对。若起点和终点在两列，可以分别添加为分类字段，再同时筛选。</p>',B('close','取消','link')+B('saveCfg','应用并保存','soft')+B('apply','应用设置','primary'));fieldList()
+}
+function fieldList(){$('fields').innerHTML=draft.fields.map((f,i)=>'<div class="field"><input aria-label="字段名 '+i+'" value="'+E(f.n)+'" placeholder="如 项目"><select>'+opts(labels,f.r)+'</select><input class="alias" value="'+E(f.a)+'" placeholder="其他列名，例如 品名，材料名称">'+B('delete:'+i,'×','link mini')+'</div>').join('')}
+function sync(){draft.fields=Array.from($('fields').children,row=>{let [x,y,z]=row.children;return {n:x.value.trim(),r:y.value,a:z.value.trim()}})}
+function apply(z,fresh=false){
+ z.fields=z.fields.filter(f=>str(f.n)||str(f.a));
+ if(z.fields.length===1&&z.fields[0].r==='t')z.fields[0].r='g';
+ validate(z);let same=!fresh&&JSON.stringify(z.fields)===JSON.stringify(c.fields);
+ let prev=same?maps():{},resetScope=['fileKey','sheetKey','dupe'].some(k=>c[k]!==z[k]);
+ if(!same&&!fresh)z.rules=[];
+ let excluded=z.conditions.filter(t=>!z.fields.some(f=>f.n===t.name&&'gtu'.includes(f.r)));
+ if(excluded.length&&!confirm('字段变化将清除这些筛选条件　'+excluded.map(t=>t.name).join('、')+'。继续吗？'))return;
+ z.conditions=z.conditions.filter(t=>!excluded.includes(t));c=z;dlg.close();search='';scope='all';
+ if(!files.length)home();else{if(!same)note='已按新方案重新匹配表头，请确认对应列。';rebuild(prev);if(resetScope)views.forEach(o=>o.enabled=!exclude(o));review()}
+}
+function save(){
+ let z=plan(),i=plans.findIndex(v=>v.name===z.name);if(i>=0&&!confirm('是否更新同名方案？'))return;
+ if(i<0)plans.push(z);else plans[i]=z;
+ try{localStorage.setItem(storage,JSON.stringify(plans));tip('方案已保存在当前浏览器，可从「我的方案」导出。')}catch{json({version:1,plan:z},'汇总方案_'+c.name)}
+}
+function planPanel(){
+ modal('我的方案','<p>方案会保留字段、已确认的同版表头和筛选条件，含选中的物料或路线名称。换电脑前可导出方案。</p>'+plans.map((z,i)=>'<div class="row sep"><b class="grow path">'+E(z.name)+'</b>'+B('use:'+i,'使用','soft mini')+B('send:'+i,'导出','mini')+B('delPlan:'+i,'移除','link mini')+'</div>').join(''),B('restore','导入方案')+B('save','保存当前方案','primary'),true)
+}
+function sheetStatus(o){
+ if(!o.enabled)return [exclude(o)||'未勾选','grey'];
+ if(!chosen(o))return [counting()?'未选计数列':'未选求和列','warn'];
+ if(lost(o).length)return ['缺少求和列','warn'];
+ if(o.amb.length||c.fields.some((f,i)=>f.r==='g'&&o.map[i]<0))return ['待核实','warn'];
+ return [o.manual?'已调整':o.rule?'套用方案':'已匹配','']
+}
+function review(){
+ app.innerHTML=title(1,demo?'采购样例':'核对表头',c.name+' · '+files.length+' 个文件 · '+views.length+' 张表',B('cfg','字段和筛选')+more()+B('manage','管理文件')+B('filter','筛选明细 →','primary'))+(note?'<div class="hint">'+E(note)+'</div>':'')+
+ '<div class="split"><aside class="panel side"><div class="row"><h3 id="nSheet"></h3><small id="nCheck"></small></div><div style="margin:10px 0"><input id="search" placeholder="搜索文件或分表" value="'+E(search)+'"></div><select id="scope">'+opts({all:'全部工作表',on:'已勾选',off:'未勾选',check:'待核实'},scope)+'</select><div class="list" id="list"></div><div class="row">'+B('on','勾选列表','link mini')+B('off','取消勾选','link mini')+'</div></aside><section class="panel pad" id="editor"></section></div><div class="row sep"><div class="flex">'+B('prev','上一张','mini')+B('next','下一张','mini')+'</div>'+B('filter','筛选明细 →','primary')+'</div>'+bottom();
+ refresh(true)
+}
+function visible(){return views.filter(o=>(scope==='all'||scope==='on'&&o.enabled||scope==='off'&&!o.enabled||scope==='check'&&sheetStatus(o)[1]==='warn')&&fold(o.file.path+o.s.name).includes(fold(search)))}
+function list(){
+ let el=$('list'),y=el.scrollTop;
+ $('nSheet').textContent='计入 '+views.filter(o=>o.enabled).length+' / '+views.length+' 张';$('nCheck').textContent=views.filter(o=>sheetStatus(o)[1]==='warn').length+' 张待核实';
+ el.innerHTML=visible().map(o=>'<div class="item '+(cur===o.id?'on':'')+'" tabindex="0" role="button" data-act="pick:'+o.id+'" title="'+E(o.file.path)+'"><input aria-label="计入 '+E(o.s.name)+'" type="checkbox" data-use="'+o.id+'" '+(o.enabled?'checked ':'')+(o.skip?'disabled':'')+'><div class="grow"><div class="row"><b class="grow ell">'+E(o.s.name)+'</b>'+pill(...sheetStatus(o))+'</div><small class="ell">'+E(o.file.path.split('/').pop())+'</small></div></div>').join('')||'<p>无匹配工作表</p>';el.scrollTop=y
+}
+function refresh(focus=false){
+ let old=$('grid'),x=old?.scrollLeft||0,y=old?.scrollTop||0;list();let o=views[cur],el=$('editor');if(!o)return;
+ if(focus){let t=$('list').querySelector('.on');if(t)$('list').scrollTop+=t.getBoundingClientRect().top-$('list').getBoundingClientRect().top}
+ el.innerHTML='<div class="row"><h2 class="path">'+E(o.s.name)+'　'+pill(...sheetStatus(o))+'</h2>'+(o.skip?'':ck('include','计入汇总',o.enabled))+'</div><small class="path">'+E(o.file.path)+'</small>';
+ if(o.skip){el.innerHTML+='<div class="empty">'+E(o.skip)+'。请另存为无密码的 .xlsx 再试。</div>';return}
+ let warn=[];
+ if(counting())warn.push('按「'+countFields().map(i=>c.fields[i].n).join('、')+'」去重，每条有效明细计一次。无需选择求和列。');
+ if(c.conditions.some(t=>o.map[c.fields.findIndex(f=>f.n===t.name)]<0))warn.push('缺少已设筛选条件的字段，请检查对应列。');
+ if(!o.enabled)warn.push((exclude(o)||'未勾选')+'，本表暂不计入。');
+ if(lost(o).length)warn.push('缺少 '+lost(o).join('、')+'，请核对下拉框。');
+ if(o.amb.length)warn.push(o.amb.map(i=>c.fields[i].n).join('、')+' 有多个候选，请核实。');
+ el.innerHTML+='<div class="params">'+['a','b','first','last'].map((k,i)=>field('row_'+k,['表头起行','表头末行','数据起行','数据末行'][i],o[k],'number')).join('')+B('auto','重新识别','link mini')+'</div><div class="scroll preview" id="grid"></div><div class="row"><small>绿色为表头。点行号设为单行表头。</small><div>'+B('up','向上','link mini')+B('head','回表头','link mini')+B('down','向下','link mini')+'</div></div>'+
+ '<h3 class="sep">字段对应关系</h3>'+(warn.length?'<p class="pill '+(counting()&&warn.length===1?'':'warn')+'">'+E(warn.join(' '))+'</p>':'')+'<div class="maps">'+c.fields.map((f,i)=>'<label>'+E(f.n)+pill(labels[f.r],f.r==='s'?'':'grey')+'<select data-map="'+i+'" class="'+(o.amb.includes(i)||lost(o).includes(f.n)?'miss':'')+'">'+opt(-1,'不使用此列',o.map[i])+o.hs.map((h,j)=>opt(j,col(j)+'　'+(h||'未命名列'),o.map[i])).join('')+'</select></label>').join('')+'</div>'+
+ '<details '+(o.month||o.u||o.type?'open':'')+'><summary>指定本表月份、单位或费用类别</summary><div class="params">'+field('month','归属月份',o.month,'month')+field('u','统一单位',o.u)+('<label>费用类别<select id="type">'+opts({'':'自动识别','运费':'运费','装车费':'装车费','卸车费':'卸车费','其他':'其他'},o.type)+'</select></label>')+'</div><small>指定后覆盖全表对应值，不换算单位。</small></details><div class="row sep"><small>'+(o.s.merges?.length||0)+' 处合并单元格 · '+(o.s.formulas||0)+' 个公式</small>'+B('same','应用到相同表头','soft mini')+'</div>';
+ grid();if(!focus){$('grid').scrollLeft=x;$('grid').scrollTop=y}
+}
+function grid(){
+ let o=views[cur],g=o.g,lo=zoom||Math.max(1,o.a-2),hi=Math.min(g.max,lo+19);zoom=lo;
+ let h='<table><thead><tr><th>行</th>'+o.hs.map((_,j)=>'<th>'+col(j)+'</th>').join('')+'</tr></thead><tbody>';
+ for(let i=lo;i<=hi;i++){
+  h+='<tr class="'+(i>=o.a&&i<=o.b?'hd':'')+'"><td>'+B('row:'+i,i,'link mini')+'</td>';
+  for(let j=0;j<g.width;j++){
+   let m=g.span(i,j);if(m&&(Math.max(m[0],lo)!==i||m[2]!==j))continue;
+   let val=g.read(i,j);if(i>=o.first&&c.fields[o.map.indexOf(j)]?.r==='d')val=dateKey(val,o.file.alt)?.map(pad).join('-')||val;
+   h+='<td'+(m?' rowspan="'+(Math.min(m[1],hi)-i+1)+'" colspan="'+(Math.min(m[3],g.width-1)-j+1)+'"':'')+'>'+E(val)+'</td>'
+  }
+  h+='</tr>'
+ }
+ $('grid').innerHTML=h+'</tbody></table>';$('grid').scrollTop=0
+}
+
+let optionsBy={},findBy={},modes={},cache={};
+function startFilter(){
+ let enabled=views.filter(o=>o.enabled);check(enabled.length,'请先勾选要汇总的工作表。');
+ for(let o of enabled)if(!chosen(o)){cur=o.id;zoom=0;scope='all';search='';review();throw Error(counting()?'请为本表选择要计数的列，或取消勾选。':'请为本表选择求和列，或取消勾选。')}
+ collect();optionsBy={};findBy={};modes={};cache={};
+ let fs=filters();
+ for(let i of fs){
+  let m=new Map(),t=rule(i);for(let r of records){let x=valkey(r.raw[i]);if(x)m.set(x,(m.get(x)||0)+1)}
+  if(t?.mode==='eq')for(let x of t.values)if(!m.has(x))m.set(x,0);
+  optionsBy[i]=[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-CN',{numeric:true}));modes[i]=t?.mode||'eq';findBy[i]='';cache[i]={eq:[],has:[]};if(t)cache[i][t.mode]=t.values.slice()
+ }
+ let cards=fs.filter(i=>optionsBy[i].length||rule(i)||/物料名称|路线/.test(c.fields[i].n)).sort((a,b)=>Number(/物料名称|路线/.test(c.fields[b].n))-Number(/物料名称|路线/.test(c.fields[a].n)));
+ app.innerHTML=title(2,'筛选明细',c.name+' · '+records.length+' 行可用明细',B('review','← 核对表头')+B('clear','清空筛选')+B('compute','确认汇总 →','primary'))+
+ '<div class="hint">'+(counting()?'要列出全部结果，保留默认状态，直接点击「确认汇总」。只看个别项目时再勾选。':'同一列勾选多项，命中任一项即可。不同列的条件必须同时满足。未选表示不限，缺少已筛选字段的行不计入。')+'</div><div id="live" class="panel pad" style="margin-bottom:14px"></div><div class="filterGrid">'+cards.map(i=>'<div class="panel pad" id="card'+i+'"></div>').join('')+'</div>'+
+ (cards.length?'':'<div class="panel pad">当前没有可筛选的字段，可直接汇总。要按物料或路线筛选，请先在「编辑字段」里添加分类或筛选列。</div>')+
+ '<div class="row sep"><div>'+B('cfg','编辑字段','link')+B('review','核对表头','link')+'</div><small>各选项行数以筛选前的明细为准。</small>'+B('compute','确认汇总 →','primary')+'</div>'+bottom();
+ for(let i of cards)drawCard(i);live();scrollTo(0,0)
+}
+function rule(i){return c.conditions.find(t=>t.name===c.fields[i].n)}
+function setRule(i,values){
+ let name=c.fields[i].n;cache[i][modes[i]]=values;c.conditions=c.conditions.filter(t=>t.name!==name);
+ if(values.length)c.conditions.push({name,mode:modes[i],values});live()
+}
+function drawCard(i){
+ let f=c.fields[i],t=rule(i),data=optionsBy[i],empty=!data.length,mode=modes[i];
+ $('card'+i).innerHTML='<div class="row"><h3>'+E(f.n)+'　'+pill(labels[f.r],'grey')+'</h3>'+B('clearOne:'+i,'不限','link mini')+'</div><div class="flex" style="margin:10px 0"><select aria-label="'+E(f.n)+'匹配方式" data-mode="'+i+'" style="width:116px">'+opts({eq:'精确勾选',has:'包含关键词'},mode)+'</select><input class="grow" data-find="'+i+'" aria-label="查找'+E(f.n)+'" placeholder="'+(mode==='eq'?'搜索后勾选':'多个关键词用逗号分隔')+'" value="'+E(mode==='eq'?findBy[i]:t?.values.join('，')||'')+'"></div><div class="row"><small id="count'+i+'"></small>'+(mode==='eq'?B('allFound:'+i,'勾选搜索结果','link mini',empty):'')+'</div><div class="values" id="vals'+i+'"></div><div id="more'+i+'"></div>';
+ drawValues(i)
+}
+const candidates=i=>optionsBy[i].map(([x],j)=>j).filter(j=>modes[i]==='has'?(!rule(i)||rule(i).values.some(w=>optionsBy[i][j][0].includes(valkey(w)))):fold(optionsBy[i][j][0]).includes(fold(findBy[i])));
+function drawValues(i,limit=200){
+ let target=$('vals'+i),mode=modes[i],selected=new Set(rule(i)?.values),a=candidates(i);
+ $('count'+i).textContent=(selected.size?(mode==='eq'?'已选 '+selected.size+' 项':'匹配 '+a.length+' 项'):'不限')+' · 共 '+optionsBy[i].length+' 项';
+ target.innerHTML=a.slice(0,limit).map(j=>{
+  let [v,n]=optionsBy[i][j];return '<label class="check">'+(mode==='eq'?'<input type="checkbox" data-value="'+i+':'+j+'" '+(selected.has(v)?'checked':'')+'>':'')+'<span>'+E(v)+'</span><small>'+n+' 行</small></label>'
+ }).join('')||'<p>'+(optionsBy[i].length?'没有匹配的选项':'未找到可用值。请核对表头和列对应关系。')+'</p>';
+ $('more'+i).innerHTML=a.length>limit?B('more:'+i+':'+(limit+200),'显示更多','link mini'):''
+}
+function live(){
+ selectRows();let missing=stats.filter(st=>!st.skip&&conditions().some(t=>st.o.map[t.i]<0&&c.fields[t.i]?.r!=='u')).length;
+ $('live').innerHTML='<div class="row"><h2>选中 '+matched.length+' / '+records.length+' 行</h2>'+pill('排除 '+(records.length-matched.length)+' 行',matched.length?'grey':'warn')+'</div><div class="flex" style="margin-top:7px">'+(c.conditions.map(t=>pill(readable(t))).join('')||'<small>未设置条件，将汇总全部可用明细。</small>')+'</div>'+(missing?'<p class="pill warn">'+missing+' 张分表缺少筛选列，已排除。请在分表清单核实。</p>':'')+(!matched.length?'<p>没有命中明细。请调整条件，或返回核对表头。</p>':'')
+}
+function compute(){
+ summarize();tab=0;page=0;query='';
+ app.innerHTML=title(3,demo?'样例汇总':'汇总结果',c.name+' · 筛选前 '+records.length+' 行',B('review','核对表头')+B('filter','修改筛选','soft')+more()+B('excel','导出 Excel','primary'))+
+ '<div class="flex" style="margin:12px 0">'+(c.conditions.map(t=>pill(readable(t))).join('')||pill('全部可用明细','grey'))+'</div>'+
+ '<div class="stats">'+[['纳入明细',matched.length+' 行'],...summary.slice(0,5)].map(([n,x])=>'<div class="panel pad"><small>'+E(n)+'</small><strong style="font-size:'+(x.length>13?16:23)+'px">'+E(x)+'</strong></div>').join('')+'</div>'+
+ '<div class="row hint"><span>'+(!matched.length?'没有命中的明细，请核对表头或筛选条件。　':counting()?'出现次数按有效明细行统计，独立趟数需按运单核实。　':'')+'筛选排除 '+(records.length-matched.length)+' 行，未勾选 '+views.filter(o=>!o.enabled).length+' 张表，原表共 '+tabs[6].rows.length+' 条核对提示。</span><div>'+B('tab:5','分表清单','link mini')+B('tab:6','待检查','link mini')+'</div></div>'+
+ '<div class="row" style="margin:12px 0"><div class="tabs flex" id="tabs"></div><input id="query" type="search" placeholder="页内查找，不影响导出" style="width:205px"></div><div class="scroll panel" id="report"></div><div class="row" id="pager" style="margin:10px 0"></div>'+bottom();
+ paint();scrollTo(0,0)
+}
+function paint(){
+ $('tabs').innerHTML=tabs.map((t,i)=>B('tab:'+i,t.name,tab===i?'picked':'link')).join('');
+ let t=tabs[tab],rows=query?t.rows.filter(r=>fold(r.join(' ')).includes(fold(query))):t.rows,total=Math.max(1,Math.ceil(rows.length/80));
+ page=Math.max(0,Math.min(total-1,page));
+ $('report').innerHTML='<table><thead><tr>'+t.head.map(h=>'<th>'+E(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(page*80,page*80+80).map(r=>'<tr>'+r.map(v=>typeof v==='number'?'<td class="num">'+fmt(v)+'</td>':'<td>'+E(v||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(!rows.length?'<div class="empty">暂无记录</div>':'');
+ $('report').scrollTop=$('report').scrollLeft=0;
+ $('pager').innerHTML='<small>'+rows.length+' 条记录 · 导出包含 8 张分表</small><div class="flex">'+B('pgPrev','上一页','mini',page===0)+pill((page+1)+' / '+total,'grey')+B('pgNext','下一页','mini',page+1>=total)+'</div>'
+}
+function sample(){
+ reset();demo=true;c=init('buy');c.fields[2].r='g';
+ function sheet(name,lo,a,merges=[]){return {name,rows:a.map((r,j)=>({a:r.map(str),n:lo+j})),merges}}
+ function file(path,...sheets){return {path,sheets}}
+ files=[file('采购/北仓/2026.01/一月采购.xlsx',sheet('一月 · 采购明细',1,[['北仓采购入库记录'],['采购日期','供应商','物料名称','单位','采购信息','','路线'],['','','','','数量','价税合计',''],['2026-01-09','供应商甲','石粉','吨',10,5000,'矿区 → 北仓'],['2026-01-12','','吨袋','个',20,200,'矿区 → 北仓'],['合计','','','','',5200]],[[1,1,0,6],[2,3,0,0],[2,3,1,1],[2,3,2,2],[2,3,3,3],[2,2,4,5],[2,3,6,6],[4,5,1,1]])),
+ file('采购/北仓/2026.02/二月入库.xlsx',sheet('二月 · 入库明细',3,[['品名','计量单位','购入量','供货单位','入库日期','未税金额','运输线路'],['石粉','吨',8,'供应商甲','2026-02-05',3600,'矿区 → 北仓'],['石粉','吨',4,'供应商甲','2026-02-06',1800,'矿区 → 南仓'],['吨袋','个',35,'供应商乙','2026-02-08',315,'矿区 → 北仓'],['小计','','','','',5715]]),sheet('二月汇总',1,[['品名','数量','未税金额'],['石粉',12,5400],['吨袋',35,315]])),
+ file('采购/南仓/2026.03/三月收货.xlsx',sheet('三月 · 收货明细',6,[['日期','供应商名称','产品名称','单位','到货件量','金额','线路'],['2026-03-06','供应商乙','吨袋','个',15,150,'矿区 → 南仓'],['合计','','','',15,150]]))];
+ note='模拟数据。可先在三月收货明细把「采购数量」对应到 E 列「到货件量」。进入筛选后只选石粉应为 22 吨，再选「矿区 → 北仓」应为 18 吨。';rebuild();review()
+}
+function reset(){files=[];views=[];records=[];matched=[];stats=[];tabs=[];issues=[];demo=false;note='';search='';scope='all';cur=zoom=0;optionsBy={};cache={}}
+function ask(fs,dir){
+ if(!fs.length)return;
+ let a=Array.from(fs).filter(f=>/\.(xlsx|xlsm|xls|et)$/i.test(f.name)&&! /^(~\$|\.~|汇总工作台_)/.test(f.name));
+ check(a.length,'未找到可读取的文件。文件夹请点击「选择文件夹」。');
+ check(dir||new Set(a.map(f=>f.name)).size===a.length,'存在同名文件，请使用文件夹导入，或按不同分类分批追加。');
+ waiting=a;
+ if(dir)return append('');
+ modal('导入 '+a.length+' 个文件','<p>单独选择文件时浏览器不提供文件夹路径。可手动填写分类名，例如北仓。同一分类下的同名文件会更新。</p>'+field('batch','文件分类','','text','单独文件')+(demo?'<p>导入后会清除模拟数据。</p>':''),B('read','开始读取','primary'),true)
+}
+async function append(batch){
+ let arr=waiting,all=new Map((demo?[]:files).map(f=>[f.path,f])),same=0,added=0,updated=0,failed=[];stop=false;busy=true;
+ modal('本机读取中','<progress id="prog" value="0" max="'+arr.length+'"></progress><p id="reading"></p>',B('cancel','取消'),true);
+ try{
+  for(let [i,f] of arr.entries()){
+   $('reading').textContent=(i+1)+' / '+arr.length+'　'+f.name;
+   if(i%3===0)await new Promise(r=>setTimeout(r,8));if(stop)break;
+   let path=f.webkitRelativePath||(batch||'单独文件')+'/'+f.name,v=await ingest(f,path),old=all.get(path);$('prog').value=i+1;
+   if(old&&v.hash&&old.hash===v.hash){same++;continue}
+   if(old&&v.sheets.some(s=>s.error)){failed.push(path);continue}
+   if(old)updated++;else added++;all.set(path,v)
+  }
+  if(stop){tip('已取消，保留原有数据。');return}
+  if(demo){reset();c=init('buy')}else c=plan();
+  let prev=maps();files=[...all.values()];rebuild(prev);search='';scope='all';
+  note='新增 '+added+' 个，更新 '+updated+' 个，跳过相同文件 '+same+' 个。'+(failed.length?'更新失败，已保留旧版　'+failed.join('、'):'')+(c.conditions.length?' 已保留上次的明细筛选条件。':'');review();scrollTo(0,0)
+ }finally{busy=false;waiting=[];dlg.close()}
+}
+function manage(){modal('管理文件','<p>移除只影响本次汇总，电脑上的文件保持不变。</p>'+files.map((f,i)=>'<div class="row sep"><div class="grow path">'+E(f.path)+'</div>'+B('remove:'+i,'移除','mini')+'</div>').join(''),B('close','完成','primary'),true)}
+async function restore(f){
+ let data=JSON.parse(await f.text());check(data.version===1&&data.plan,'请选择本工具保存的方案或进度。');
+ validate(data.plan);check(Array.isArray(data.plan.conditions)&&Array.isArray(data.plan.rules),'方案有误。');
+ if(files.length&&!confirm('使用导入的方案或进度替换当前设置？'))return;
+ if(!data.files){apply(data.plan,true);tip('已应用方案。');return}
+ check(Array.isArray(data.files)&&data.files.length&&data.maps,'未找到工作簿。');dlg.close();reset();files=data.files;c=data.plan;demo=!!data.demo;rebuild(data.maps);note='进度已恢复。请核对原表和已保存的筛选条件。';review()
+}
+
+function help(){modal('统计规则与操作说明','<h3>1　编辑字段，选择文件</h3><p>同一字段的不同称呼填入别名，以逗号分隔。只统计车牌时，可直接选择首页「车牌去重」。也可只保留「车牌号」，选「分类并筛选」，填入别名「车号，车牌」。不需要添加金额或吨数。没有求和列时，按分类字段组合去重。空值和常见合计行会跳过，车牌号忽略空格、大小写和全半角差异，合并明细保留原文。每个有效明细行计一次，纵向合并的车牌按所覆盖的明细行计算。分类字段用于拆分合计，也能筛选。只想过滤不拆分时用「筛选及明细」。如果线路由起点、终点两列组成，请分别添加两列并筛选。选择文件夹能保留相对目录。文件名和分表名关键词按命中任一预选。</p><h3>2　核对表头</h3><p>识别前 80 条非空行内最多四层表头，可手动改起止行与对应列。支持常见合并表头，纵向合并的分类值沿用左上角内容。跨多行的求和值不作分摊，见待检查。隐藏分表、疑似汇总页、同目录相同内容的工作簿和未匹配求和列的表默认不勾选。请检查分表清单。</p><h3>3　筛选物料和路线</h3><p>精确勾选时，搜索只缩小候选列表，需勾选才能生效。包含关键词时，输入内容直接生效。同一字段符合任一项即可，不同字段必须同时满足。默认归一化全半角并忽略首尾空格，其他写法差异可多选。缺少所筛字段的记录不计入。调整条件后再次确认汇总。</p><h3>4　检查结果并追加</h3><p>按日期筛选包含首尾两日。月份可从分表、文件名或目录识别。只读已缓存公式值，不运行宏、不重新计算。部分合计和重复表头可识别，特殊布局请核实。设置单位列时按单位分组，公斤和千克视为同一单位，不自动换算吨或货币。请确认税别和币种。建议单表 5 万行内，超限或加密文件请另存分批导入。</p><p>进度 JSON 含明细，保存在本机。下次恢复进度后可追加。浏览器相对路径相同而内容更新时，采用新版。跨文件夹或仅部分明细重复，请自行核对。建议不要把导出的结果放回原始文件夹。</p>',B('close','知道了','primary'))}
+function setHead(o,a,b){
+ check(Number.isInteger(a)&&Number.isInteger(b)&&a>=1&&b>=a&&b<=o.g.max&&b-a<16,'请填写有效表头行，最多 16 行。');
+ let prev=exclude(o);Object.assign(o,{a,b,first:b+1,last:o.g.max});mapHeader(o);
+ if(prev===missingColumn()&&!exclude(o))o.enabled=true;zoom=0;refresh(true)
+}
+async function act(a){
+ let [cmd,x,y]=a.split(':'),i=+x,o=views[cur];if(busy){if(cmd==='cancel'||cmd==='close')stop=true;return}
+ switch(cmd){
+ case 'close':dlg.close();break;
+ case 'preset':c=init(x);home();break;
+ case 'cfg':config();break;
+ case 'add':sync();draft.fields.push({n:'',r:'g',a:''});fieldList();$('fields').lastElementChild.firstChild.focus();break;
+ case 'delete':sync();draft.fields.splice(i,1);fieldList();break;
+ case 'apply':case 'saveCfg':sync();for(let k of ['name','start','end','pathMode','fileKey','sheetKey'])draft[k]=$(k).value.trim();for(let k of ['folder','fee','dupe'])draft[k]=$(k).checked;draft.byMonth=!!+$('byMonth').value;apply(draft);if(cmd==='saveCfg'&&!dlg.open)save();break;
+ case 'sample':sample();break;
+ case 'help':help();break;
+ case 'prompt':modal('培训分享 · 制作提示词','<p>请帮我做一个断网也能用的单文件 Excel 汇总工具。让我填写要统计的表头、别名和分类字段。支持不同格式、多层表头、合并单元格和多个分表。先预览列对应关系，再列出所有物料和路线供我多选。比如只看石粉，再选矿区到北仓，统计全年和每月数量、金额。分开统计不同计量单位及含税、未税金额，跳过合计和重复表。能保存方案、恢复进度、追加文件、导出来源明细和检查清单。请用模拟数据验证筛选前后数字。</p>',B('close','关闭','primary'),true);break;
+ case 'plans':planPanel();break;
+ case 'save':dlg.close();save();break;
+ case 'use':if(!files.length||confirm('用此方案重新匹配当前各表？'))apply(copy(plans[i]),true);break;
+ case 'send':json({version:1,plan:plans[i]},'汇总方案_'+plans[i].name);break;
+ case 'delPlan':if(confirm('移除本机方案？')){plans.splice(i,1);localStorage.setItem(storage,JSON.stringify(plans));planPanel()}break;
+ case 'restore':$('fi').click();break;
+ case 'backup':json({version:1,files,plan:plan(),maps:maps(),demo},'汇总进度_'+c.name);break;
+ case 'reset':if(confirm('清空本次数据并返回首页？如需下次追加，请先保存进度。')){reset();c=init('buy');home()}break;
+ case 'ff':case 'fd':if(!demo||confirm('导入后将退出模拟数据并恢复采购默认方案。继续吗？'))$(cmd).click();break;
+ case 'read':await append($('batch').value.trim().replace(/[\\/]/g,'_'));break;
+ case 'manage':manage();break;
+ case 'remove':if(confirm('从当前汇总移除选中的工作簿？')){
+  let prev=maps();files.splice(i,1);note='';if(files.length){rebuild(prev);review();manage()}else{dlg.close();reset();home()}
+ }break;
+ case 'review':review();break;
+ case 'pick':case 'prev':case 'next':{let arr=visible().map(v=>v.id);if(!arr.length)return;cur=cmd==='pick'?i:arr[(arr.indexOf(cur)+(cmd==='next'?1:-1)+arr.length)%arr.length];zoom=0;refresh(true);if(innerWidth<850)$('editor').scrollIntoView()}break;
+ case 'on':case 'off':if(cmd==='off'||confirm('将勾选当前列表，包括默认排除的工作表，可能重复统计。继续吗？')){for(let v of visible())if(!v.skip)v.enabled=cmd==='on';refresh()}break;
+ case 'row':setHead(o,i,i);break;
+ case 'auto':autoHeader(o);setHead(o,o.a,o.b);break;
+ case 'up':case 'down':case 'head':zoom=cmd==='head'?0:Math.max(1,Math.min(o.g.max,zoom+(cmd==='up'?-18:18)));grid();break;
+ case 'same':{check(chosen(o),counting()?'请先选择计数列。':'请先选求和列。');let n=0;remember(o);for(let v of views)if(v!==o&&v.sig===o.sig&&(!exclude(v)||exclude(v)===missingColumn())){
+   let was=exclude(v);v.map=o.map.slice();v.amb=o.amb.slice();v.manual=true;if(was)v.enabled=true;n++
+  }tip('已同步到另外 '+n+' 张表，并记住相同表头。');refresh()}break;
+ case 'filter':startFilter();break;
+ case 'clear':c.conditions=[];startFilter();break;
+ case 'clearOne':findBy[i]='';cache[i]={eq:[],has:[]};setRule(i,[]);drawCard(i);break;
+ case 'more':drawValues(i,+y);break;
+ case 'allFound':setRule(i,[...new Set([...(rule(i)?.values||[]),...candidates(i).map(j=>optionsBy[i][j][0])])]);drawValues(i);break;
+ case 'compute':compute();break;
+ case 'tab':page=0;tab=i;query=$('query').value='';paint();break;
+ case 'pgPrev':case 'pgNext':page+=cmd==='pgPrev'?-1:1;paint();break;
+ case 'excel':{
+  let ss=tabs.map(t=>{check(t.rows.length<1048576,'行数超出 Excel 上限，请分批导出。');return {name:t.name,widths:t.head.map(h=>/核对说明|源文件|取值/.test(h)?64:/对应列|文件夹|物料|路线|供应商|状态|金额|单位|日期/.test(h)?26:Math.max(15,h.length*2+5)),rows:[t.head,...t.rows]}});
+  download(workbook(ss),'汇总工作台_'+(demo?'模拟_':'')+c.name+'.xlsx')
+ }break
+ }
+ if(['sample','reset','review','apply','saveCfg','use'].includes(cmd))scrollTo(0,0)
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(b&&!e.target.closest('input,select'))act(b.dataset.act).catch(error)});
+document.addEventListener('input',e=>{
+ let t=e.target,i=+t.dataset.find;
+ if(t.id==='search'){search=t.value;list()}
+ if(t.id==='query'){query=t.value;page=0;paint()}
+ if(t.dataset.find!=null){if(modes[i]==='eq')findBy[i]=t.value;else setRule(i,[...new Set(parts(t.value))]);drawValues(i)}
+});
+document.addEventListener('change',async e=>{
+ let t=e.target,d=t.dataset,id=t.id,o=views[cur];
+ try{
+  if(t.type==='file'){
+   let fs=Array.from(t.files);t.value='';if(!fs.length)return;
+   if(id==='fi')await restore(fs[0]);else await ask(fs,id==='fd');return
+  }
+  if(d.value!=null){
+   let [i,j]=d.value.split(':').map(Number),v=optionsBy[i][j][0],next=new Set(rule(i)?.values);if(t.checked)next.add(v);else next.delete(v);setRule(i,[...next]);$('count'+i).textContent=(next.size?'已选 '+next.size+' 项':'不限')+' · 共 '+optionsBy[i].length+' 项'
+  }else if(d.mode!=null){
+   let i=+d.mode;modes[i]=t.value;setRule(i,cache[i][t.value]);drawCard(i)
+  }else if(d.use!=null||id==='include'){let v=d.use!=null?views[+d.use]:o;v.enabled=t.checked;refresh()}
+  else if(id==='scope'){scope=t.value;list()}
+  else if(d.map!=null){
+   let i=+d.map,v=+t.value,old=o.map.indexOf(v),was=exclude(o);
+   if(v>=0&&old>=0&&old!==i){if(!confirm('该列已用于「'+c.fields[old].n+'」，是否转给「'+c.fields[i].n+'」？')){refresh();return}o.map[old]=-1}
+   o.map[i]=v;o.manual=true;o.amb=o.amb.filter(z=>z!==i);if(was===missingColumn()&&!exclude(o))o.enabled=true;refresh()
+  }else if(id.startsWith('row_')){
+   let k=id.slice(4),n=+t.value;
+   if(k==='a')setHead(o,n,o.b<n||o.b-n>15?n:o.b);
+   else if(k==='b')setHead(o,o.a>n||n-o.a>15?n:o.a,n);
+   else{check(Number.isInteger(n)&&n>o.b&&n<=o.g.max&&(k==='first'?n<=o.last:n>=o.first),'数据起止行有误。');o[k]=n;refresh()}
+  }else if(['month','type','u'].includes(id))o[id]=t.value.trim()
+ }catch(ex){if(id.startsWith('row_'))refresh();error(ex)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('item'))e.target.click()});
+dlg.addEventListener('cancel',e=>{if(busy){e.preventDefault();stop=true}});
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{e.preventDefault();if(!dlg.open&&!busy){if(demo&&!confirm('切换到真实文件将清除样例和演示设置。继续吗？'))return;try{ask(e.dataTransfer.files,false)}catch(e){error(e)}}});
+home()
+
+})();</script></body></html>
